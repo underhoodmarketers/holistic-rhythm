@@ -2261,6 +2261,13 @@ footer {
         <li>Event discounts, exclusive swag, and a fat-loss nutrition plan included</li>
         <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
       </ul>
+      <!-- 6 Month features -->
+      <ul class="plan-features" id="starter-features-6" style="display:none">
+        <li>Package includes <strong>24 classes</strong></li>
+        <li><strong>1 class per week for 24 weeks</strong> at any Holistic Rhythm location</li>
+        <li>Event discounts, exclusive swag, and a fat-loss nutrition plan included</li>
+        <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
+      </ul>
       <!-- 12 Month features -->
       <ul class="plan-features" id="starter-features-12" style="display:none">
         <li>Package includes <strong>48 classes</strong></li>
@@ -2273,6 +2280,7 @@ footer {
       <div class="dur-toggle" data-card="starter">
         <button class="dur-btn active" data-dur="1">1 mo</button>
         <button class="dur-btn" data-dur="3">3 mo</button>
+        <button class="dur-btn" data-dur="6">6 mo</button>
         <button class="dur-btn best" data-dur="12">12 mo ✦</button>
       </div>
       <!-- Type toggle -->
@@ -2306,6 +2314,12 @@ footer {
         <li>Event discounts, exclusive swag, and a fat-loss nutrition plan included</li>
         <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
       </ul>
+      <ul class="plan-features" id="momentum-features-6" style="display:none">
+        <li>Package includes <strong>48 classes</strong></li>
+        <li><strong>2 classes per week for 24 weeks</strong> at any Holistic Rhythm location</li>
+        <li>Event discounts, exclusive swag, and a fat-loss nutrition plan included</li>
+        <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
+      </ul>
       <ul class="plan-features" id="momentum-features-12" style="display:none">
         <li>Package includes <strong>96 classes</strong></li>
         <li><strong>2 classes per week for 48 weeks</strong> at any Holistic Rhythm location</li>
@@ -2316,6 +2330,7 @@ footer {
       <div class="dur-toggle" data-card="momentum">
         <button class="dur-btn active" data-dur="1">1 mo</button>
         <button class="dur-btn" data-dur="3">3 mo</button>
+        <button class="dur-btn" data-dur="6">6 mo</button>
         <button class="dur-btn best" data-dur="12">12 mo ✦</button>
       </div>
       <div class="type-toggle" data-card="momentum">
@@ -2347,6 +2362,12 @@ footer {
         <li>Event discounts, exclusive swag, and a fat-loss nutrition plan included</li>
         <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
       </ul>
+      <ul class="plan-features" id="power-features-6" style="display:none">
+        <li>Package includes <strong>72 classes</strong></li>
+        <li><strong>3 classes per week for 24 weeks</strong> at any Holistic Rhythm location</li>
+        <li>Event discounts, exclusive swag, and a fat-loss nutrition plan included</li>
+        <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
+      </ul>
       <ul class="plan-features" id="power-features-12" style="display:none">
         <li>Package includes <strong>144 classes</strong></li>
         <li><strong>3 classes per week for 48 weeks</strong> at any Holistic Rhythm location</li>
@@ -2357,6 +2378,7 @@ footer {
       <div class="dur-toggle" data-card="power">
         <button class="dur-btn active" data-dur="1">1 mo</button>
         <button class="dur-btn" data-dur="3">3 mo</button>
+        <button class="dur-btn" data-dur="6">6 mo</button>
         <button class="dur-btn best" data-dur="12">12 mo ✦</button>
       </div>
       <div class="type-toggle" data-card="power">
@@ -2376,30 +2398,35 @@ footer {
   <script>
     // Starter Flow config
     const starterConfig = {
-      1:  { sub: { price: 56, label: '/mo',    url: 'https://momence.com/m/781224', note: 'Auto-renews · Cancel with 4 weeks notice' },
-             one: { price: 59, label: ' total', url: 'https://momence.com/m/781162', note: 'One-time · No renewal' } },
-      3:  { sub: { price: 113, label: '/3 mo', url: 'https://momence.com/m/781227', note: 'Auto-renews · Cancel with 4 weeks notice' },
+      1:  { sub: { price: 56,  label: '/mo',    url: 'https://momence.com/m/781224', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 59,  label: ' total', url: 'https://momence.com/m/781162', note: 'One-time · No renewal' } },
+      3:  { sub: { price: 113, label: '/3 mo',  url: 'https://momence.com/m/781227', note: 'Auto-renews · Cancel with 4 weeks notice' },
              one: { price: 119, label: ' total', url: 'https://momence.com/m/781165', note: 'One-time · No renewal' } },
-      12: { sub: { price: 452, label: '/yr',   url: 'https://momence.com/m/807458', note: 'Auto-renews · Cancel with 4 weeks notice' },
+      6:  { sub: { price: 226, label: '/6 mo',  url: 'https://momence.com/m/852900', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 238, label: ' total', url: 'https://momence.com/m/852898', note: 'One-time · No renewal' } },
+      12: { sub: { price: 452, label: '/yr',    url: 'https://momence.com/m/807458', note: 'Auto-renews · Cancel with 4 weeks notice' },
              one: { price: 476, label: ' total', url: 'https://momence.com/m/807455', note: 'One-time · No renewal' } }
     };
 
-    // Momentum & Power still use generic Momence link — update when you have their specific links
     const momentumConfig = {
       1:  { sub: { price: 94,  label: '/mo',    url: 'https://momence.com/m/781236', note: 'Auto-renews · Cancel with 4 weeks notice' },
              one: { price: 99,  label: ' total', url: 'https://momence.com/m/781167', note: 'One-time · No renewal' } },
-      3:  { sub: { price: 179, label: '/3 mo', url: 'https://momence.com/m/781237', note: 'Auto-renews · Cancel with 4 weeks notice' },
+      3:  { sub: { price: 179, label: '/3 mo',  url: 'https://momence.com/m/781237', note: 'Auto-renews · Cancel with 4 weeks notice' },
              one: { price: 189, label: ' total', url: 'https://momence.com/m/781168', note: 'One-time · No renewal' } },
-      12: { sub: { price: 718, label: '/yr',   url: 'https://momence.com/m/807459', note: 'Auto-renews · Cancel with 4 weeks notice' },
+      6:  { sub: { price: 358, label: '/6 mo',  url: 'https://momence.com/m/852901', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 378, label: ' total', url: 'https://momence.com/m/852903', note: 'One-time · No renewal' } },
+      12: { sub: { price: 718, label: '/yr',    url: 'https://momence.com/m/807459', note: 'Auto-renews · Cancel with 4 weeks notice' },
              one: { price: 756, label: ' total', url: 'https://momence.com/m/807456', note: 'One-time · No renewal' } }
     };
 
     const powerConfig = {
       1:  { sub: { price: 141,  label: '/mo',    url: 'https://momence.com/m/807230', note: 'Auto-renews · Cancel with 4 weeks notice' },
              one: { price: 149,  label: ' total', url: 'https://momence.com/m/781175', note: 'One-time · No renewal' } },
-      3:  { sub: { price: 255,  label: '/3 mo', url: 'https://momence.com/m/807231', note: 'Auto-renews · Cancel with 4 weeks notice' },
+      3:  { sub: { price: 255,  label: '/3 mo',  url: 'https://momence.com/m/807231', note: 'Auto-renews · Cancel with 4 weeks notice' },
              one: { price: 269,  label: ' total', url: 'https://momence.com/m/781173', note: 'One-time · No renewal' } },
-      12: { sub: { price: 1038, label: '/yr',   url: 'https://momence.com/m/807460', note: 'Auto-renews · Cancel with 4 weeks notice' },
+      6:  { sub: { price: 510,  label: '/6 mo',  url: 'https://momence.com/m/852906', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 538,  label: ' total', url: 'https://momence.com/m/852904', note: 'One-time · No renewal' } },
+      12: { sub: { price: 1038, label: '/yr',    url: 'https://momence.com/m/807460', note: 'Auto-renews · Cancel with 4 weeks notice' },
              one: { price: 1070, label: ' total', url: 'https://momence.com/m/807457', note: 'One-time · No renewal' } }
     };
 
@@ -2416,21 +2443,21 @@ footer {
 
       // Toggle feature lists for starter
       if (card === 'starter') {
-        [1, 3, 12].forEach(d => {
+        [1, 3, 6, 12].forEach(d => {
           const el = document.getElementById('starter-features-' + d);
           if (el) el.style.display = (d === s.dur) ? '' : 'none';
         });
       }
       // Toggle feature lists for momentum
       if (card === 'momentum') {
-        [1, 3, 12].forEach(d => {
+        [1, 3, 6, 12].forEach(d => {
           const el = document.getElementById('momentum-features-' + d);
           if (el) el.style.display = (d === s.dur) ? '' : 'none';
         });
       }
       // Toggle feature lists for power
       if (card === 'power') {
-        [1, 3, 12].forEach(d => {
+        [1, 3, 6, 12].forEach(d => {
           const el = document.getElementById('power-features-' + d);
           if (el) el.style.display = (d === s.dur) ? '' : 'none';
         });
