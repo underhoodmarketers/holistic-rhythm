@@ -1434,6 +1434,7 @@ footer {
   margin: 0.4rem 0 1rem;
 }
 .dropin-right { text-align: center; flex-shrink: 0; }
+@media (max-width: 900px) { .dropin-right { text-align: left; } }
 .dropin-price {
   font-family: var(--serif);
   font-size: 3.5rem;
@@ -1634,7 +1635,7 @@ footer {
 
 @media (max-width: 900px) {
   .pricing-grid { grid-template-columns: 1fr; }
-  .dropin-card { flex-direction: column; text-align: center; }
+  .dropin-card { flex-direction: column; text-align: left; }
   .membership-section { padding: 4rem 1.5rem; }
 }
 
@@ -2227,7 +2228,7 @@ footer {
           <li>Access to classes at any location</li>
           <li>1 class · Classes as per schedule</li>
           <li>Trial class — $20 value</li>
-          <li>Refundable upon monthly subscription sign-up</li>
+          <li>Trial fee is refundable if you sign up for a membership by the next day</li>
           <li>⏳ Expires in 30 days</li>
         </ul>
       </div>
