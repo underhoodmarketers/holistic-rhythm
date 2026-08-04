@@ -1,1 +1,2641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holistic Rhythm — Bollywood Dance Fitness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+:root {
+  --magenta: #D4006A;
+  --deep-magenta: #9B0049;
+  --saffron: #FF7B00;
+  --gold: #FFB800;
+  --pink-light: #FFD6EC;
+  --pink-pale: #FFF0F8;
+  --dark: #1A0010;
+  --dark2: #2D0020;
+  --white: #FFFAF5;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Poppins', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--dark);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── DECORATIVE PATTERNS ── */
+.mandala-bg {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,184,0,0.15);
+  pointer-events: none;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 3rem;
+  background: rgba(26,0,16,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(212,0,106,0.25);
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 900;
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--magenta), var(--saffron), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.01em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,250,245,0.65);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+.nav-portal {
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  color: var(--white) !important;
+  background: linear-gradient(135deg, var(--magenta), var(--saffron)) !important;
+  padding: 0.55rem 1.4rem !important;
+  border-radius: 50px !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 16px rgba(212,0,106,0.35) !important;
+  transition: opacity 0.2s, transform 0.2s !important;
+  border: none !important;
+}
+.nav-portal:hover {
+  opacity: 0.88 !important;
+  transform: translateY(-1px) !important;
+  color: var(--white) !important;
+}
+
+@media (max-width: 900px) {
+  .nav-links {
+    display: flex !important;
+    gap: 0 !important;
+    align-items: center;
+  }
+  .nav-links li { display: none; }
+  .nav-links li:last-child { display: block; }
+}
+
+.nav-cta {
+  background: linear-gradient(135deg, var(--magenta), var(--saffron));
+  color: var(--white) !important;
+  padding: 0.55rem 1.4rem;
+  border-radius: 50px;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  transition: opacity 0.2s !important;
+}
+.nav-cta:hover { opacity: 0.88 !important; color: var(--white) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 5rem;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,0,106,0.35) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(255,123,0,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 15% 70%, rgba(155,0,73,0.2) 0%, transparent 55%);
+}
+
+/* Mandala rings */
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,184,0,0.12);
+  pointer-events: none;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ringPulse 6s ease-in-out infinite;
+}
+.ring:nth-child(1) { width: 300px; height: 300px; animation-delay: 0s; border-color: rgba(212,0,106,0.2); }
+.ring:nth-child(2) { width: 500px; height: 500px; animation-delay: 0.8s; }
+.ring:nth-child(3) { width: 700px; height: 700px; animation-delay: 1.6s; }
+.ring:nth-child(4) { width: 950px; height: 950px; animation-delay: 2.4s; border-color: rgba(255,123,0,0.1); }
+.ring:nth-child(5) { width: 1200px; height: 1200px; animation-delay: 3.2s; border-color: rgba(255,184,0,0.07); }
+
+@keyframes ringPulse {
+  0%, 100% { opacity: 0.5; transform: translate(-50%,-50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%,-50%) scale(1.03); }
+}
+
+/* Floating dots */
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: floatDot linear infinite;
+}
+
+@keyframes floatDot {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-60px) rotate(360deg); opacity: 0; }
+}
+
+.hero-partners {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  animation: fadeDown 0.6s ease 0.05s both;
+}
+.partner-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 50px;
+}
+.classpass-pill {
+  background: rgba(79,82,217,0.2);
+  border: 1px solid rgba(79,82,217,0.5);
+  color: #a5a8ff;
+}
+.wellhub-pill {
+  background: rgba(0,168,100,0.15);
+  border: 1px solid rgba(0,168,100,0.45);
+  color: #4dd49a;
+}
+.partner-divider {
+  color: rgba(255,250,245,0.25);
+  font-size: 0.9rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+  position: relative;
+  animation: fadeDown 0.6s ease 0.1s both;
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '✦';
+  margin: 0 0.75rem;
+  color: var(--magenta);
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  position: relative;
+  animation: fadeDown 0.7s ease 0.2s both;
+}
+
+.hero-title .line1 {
+  display: block;
+  background: linear-gradient(90deg, var(--white) 0%, var(--pink-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-title .line2 {
+  display: block;
+  background: linear-gradient(90deg, var(--magenta), var(--saffron), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-style: italic;
+}
+.hero-title .line3 {
+  display: block;
+  background: linear-gradient(90deg, var(--white), var(--pink-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: rgba(255,250,245,0.7);
+  max-width: 520px;
+  line-height: 1.7;
+  margin: 1.75rem auto 2.5rem;
+  position: relative;
+  animation: fadeDown 0.7s ease 0.35s both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  animation: fadeDown 0.7s ease 0.45s both;
+}
+
+.btn-main {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--magenta) 0%, var(--saffron) 100%);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 8px 32px rgba(212,0,106,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(212,0,106,0.55);
+}
+
+.btn-outline {
+  display: inline-block;
+  border: 1.5px solid rgba(255,184,0,0.5);
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.btn-outline:hover {
+  background: rgba(255,184,0,0.1);
+  border-color: var(--gold);
+}
+
+/* urgency pill */
+.urgency-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(212,0,106,0.15);
+  border: 1px solid rgba(212,0,106,0.4);
+  border-radius: 50px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--pink-light);
+  margin-top: 2rem;
+  position: relative;
+  animation: fadeDown 0.7s ease 0.55s both;
+}
+.urgency-pill .dot-blink {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--magenta);
+  animation: blink 1.2s ease infinite;
+}
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* dancer silhouette SVG strip */
+.dancer-strip {
+  width: 100%;
+  overflow: hidden;
+  height: 120px;
+  position: relative;
+  margin-top: 3rem;
+}
+
+/* ── MARQUEE ── */
+.marquee-wrap {
+  background: linear-gradient(90deg, var(--magenta), var(--saffron), var(--gold), var(--saffron), var(--magenta));
+  background-size: 200%;
+  animation: gradShift 4s linear infinite;
+  padding: 0.8rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+@keyframes gradShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.marquee-inner {
+  display: inline-flex;
+  animation: marquee 20s linear infinite;
+}
+.marquee-item {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dark);
+  padding: 0 2rem;
+}
+.marquee-item::after { content: ' ✦ '; margin-left: 2rem; }
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── SECTIONS ── */
+section { padding: 6rem 3rem; }
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--magenta);
+  background: rgba(212,0,106,0.12);
+  border: 1px solid rgba(212,0,106,0.3);
+  padding: 0.3rem 0.9rem;
+  border-radius: 50px;
+  margin-bottom: 1.25rem;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--magenta), var(--saffron), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── ABOUT ── */
+.about-section {
+  background: var(--dark2);
+  position: relative;
+  overflow: hidden;
+}
+.about-section::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,0,106,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-img-stack {
+  position: relative;
+  height: 520px;
+}
+
+.about-img-card {
+  position: absolute;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(212,0,106,0.3);
+}
+.about-img-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.about-img-card.main {
+  width: 75%; height: 430px;
+  top: 0; left: 0;
+  box-shadow: 0 20px 60px rgba(212,0,106,0.25);
+}
+.about-img-card.secondary {
+  width: 55%; height: 280px;
+  bottom: 0; right: 0;
+  border: 2px solid rgba(255,184,0,0.4);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+}
+
+.about-badge-float {
+  position: absolute;
+  top: 2rem; right: 0;
+  background: linear-gradient(135deg, var(--magenta), var(--saffron));
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(212,0,106,0.4);
+  z-index: 10;
+}
+.about-badge-float .b-num {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--white);
+}
+.about-badge-float .b-txt {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+  margin-top: 3px;
+}
+
+.about-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.about-stat { display: flex; flex-direction: column; gap: 0.2rem; }
+.stat-num {
+  font-family: var(--serif);
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(90deg, var(--magenta), var(--saffron));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-lbl {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,250,245,0.4);
+}
+
+.about-body { margin-bottom: 1rem; }
+
+.pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.pillar {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgba(255,250,245,0.08);
+}
+.pillar:last-child { border-bottom: none; }
+
+.pillar-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(212,0,106,0.2), rgba(255,123,0,0.2));
+  border: 1px solid rgba(212,0,106,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.pillar-text h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+.pillar-text p {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: rgba(255,250,245,0.55);
+  line-height: 1.6;
+}
+
+/* ── CLASSES CARDS ── */
+.classes-section {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+.classes-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 700px; height: 300px;
+  background: radial-gradient(ellipse, rgba(255,123,0,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.classes-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.class-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 2rem 1.75rem 2.25rem;
+  transition: transform 0.3s, border-color 0.3s, background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.class-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--magenta), var(--saffron), var(--gold));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.class-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212,0,106,0.35);
+  background: rgba(212,0,106,0.07);
+}
+.class-card:hover::before { opacity: 1; }
+
+.class-emoji {
+  font-size: 2.5rem;
+  margin-bottom: 1.25rem;
+  display: block;
+}
+.class-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 0.5rem;
+}
+.class-name {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+.class-desc {
+  font-size: 0.83rem;
+  font-weight: 300;
+  color: rgba(255,250,245,0.55);
+  line-height: 1.65;
+}
+.class-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--magenta);
+  text-decoration: none;
+  transition: gap 0.2s;
+}
+.class-link:hover { gap: 0.7rem; }
+
+/* ── SPOTS ── */
+.spots-section {
+  background: var(--dark2);
+  position: relative;
+}
+.spots-header { text-align: center; margin-bottom: 3rem; }
+.spots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.spot-card {
+  border-radius: 20px;
+  padding: 2rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  text-align: center;
+  transition: transform 0.2s;
+}
+.spot-card:hover { transform: translateY(-4px); }
+.spot-card.sold { border-color: rgba(255,50,50,0.25); background: rgba(255,50,50,0.05); }
+.spot-card.few { border-color: rgba(212,0,106,0.4); background: rgba(212,0,106,0.07); }
+.spot-card.open { border-color: rgba(255,184,0,0.3); background: rgba(255,184,0,0.05); }
+
+.spot-address {
+  font-size: 0.72rem;
+  color: rgba(255,250,245,0.35);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  letter-spacing: 0.01em;
+}
+
+.spot-venue {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+.spot-loc {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,250,245,0.35);
+  margin-bottom: 1.5rem;
+}
+.spot-num {
+  font-family: var(--serif);
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.spot-card.sold .spot-num { color: #FF5555; }
+.spot-card.few .spot-num { color: var(--magenta); }
+.spot-card.open .spot-num { color: var(--gold); }
+.spot-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,250,245,0.4);
+  margin-bottom: 1.25rem;
+}
+.spot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.85rem;
+  border-radius: 50px;
+}
+.spot-card.sold .spot-badge { background: rgba(255,50,50,0.15); color: #FF7777; }
+.spot-card.few .spot-badge { background: rgba(212,0,106,0.2); color: var(--pink-light); }
+.spot-card.open .spot-badge { background: rgba(255,184,0,0.15); color: var(--gold); }
+.spot-badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  animation: blink 1.2s ease infinite;
+}
+.spot-card.sold .spot-badge-dot { background: #FF5555; animation: none; opacity: 0.5; }
+.spot-card.few .spot-badge-dot { background: var(--magenta); }
+.spot-card.open .spot-badge-dot { background: var(--gold); }
+
+/* ── REVIEWS CAROUSEL ── */
+.reviews-section {
+  background: var(--dark2);
+  padding: 6rem 0 5rem;
+  overflow: hidden;
+}
+.reviews-header {
+  text-align: center;
+  padding: 0 3rem;
+  margin-bottom: 3rem;
+}
+.google-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50px;
+  padding: 0.4rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-top: 1rem;
+}
+.g-stars { color: var(--gold); letter-spacing: 0.05em; }
+.g-count { color: rgba(255,250,245,0.4); font-weight: 400; }
+
+.carousel-track-wrap {
+  overflow: hidden;
+  padding: 1rem 3rem 1.5rem;
+}
+.carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+
+.review-card {
+  min-width: 360px;
+  max-width: 360px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex-shrink: 0;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.review-card:hover {
+  border-color: rgba(212,0,106,0.3);
+  transform: translateY(-4px);
+}
+.review-stars {
+  color: var(--gold);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+.review-text {
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: rgba(255,250,245,0.7);
+  line-height: 1.75;
+  flex: 1;
+  font-style: italic;
+}
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.review-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--magenta), var(--saffron));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.review-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white);
+}
+.review-source {
+  font-size: 0.7rem;
+  color: rgba(255,250,245,0.35);
+  margin-top: 1px;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+.cdot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.cdot.active {
+  background: var(--magenta);
+  width: 24px;
+  border-radius: 3px;
+}
+
+@media (max-width: 1024px) {
+  .review-card { min-width: 300px; max-width: 300px; }
+}
+@media (max-width: 700px) {
+  .review-card { min-width: calc(100vw - 5rem); max-width: calc(100vw - 5rem); }
+  .carousel-track-wrap { padding: 1rem 1.5rem 1.5rem; }
+}
+
+/* ── TESTIMONIAL ── */
+.testimonial-section {
+  display: none;
+}
+.testi-stars, .testi-quote, .testi-author { display: none; }
+
+
+/* ── FOOTER ── */
+footer {
+  background: #0D0009;
+  border-top: 1px solid rgba(212,0,106,0.2);
+  padding: 5rem 3rem 3rem;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, var(--magenta), var(--saffron), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.75rem;
+}
+.footer-tagline {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: rgba(255,250,245,0.4);
+  line-height: 1.75;
+  max-width: 280px;
+  margin-bottom: 2rem;
+}
+.footer-socials { display: flex; gap: 0.75rem; }
+.footer-social {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,250,245,0.5);
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 0.4rem 0.9rem;
+  border-radius: 50px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.footer-social:hover { border-color: var(--magenta); color: var(--magenta); }
+.footer-col h5 {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,250,245,0.25);
+  margin-bottom: 1.5rem;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 0.7rem; }
+.footer-col a {
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: rgba(255,250,245,0.55);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--gold); }
+.footer-contact-item {
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: rgba(255,250,245,0.55);
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+.newsletter-row {
+  display: flex;
+  gap: 0;
+  margin-top: 2rem;
+  max-width: 300px;
+}
+.nl-input {
+  flex: 1;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-right: none;
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  padding: 0.7rem 1rem;
+  outline: none;
+  border-radius: 50px 0 0 50px;
+}
+.nl-input::placeholder { color: rgba(255,250,245,0.25); }
+.nl-btn {
+  background: linear-gradient(135deg, var(--magenta), var(--saffron));
+  color: var(--white);
+  border: none;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.7rem 1.2rem;
+  cursor: pointer;
+  border-radius: 0 50px 50px 0;
+  transition: opacity 0.2s;
+}
+.nl-btn:hover { opacity: 0.85; }
+.footer-bottom {
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-copy {
+  font-size: 0.72rem;
+  font-weight: 300;
+  color: rgba(255,250,245,0.2);
+}
+
+/* ── SCHEDULE ── */
+.schedule-section {
+  background: var(--dark2);
+  padding: 6rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.schedule-section::before {
+  content: '';
+  position: absolute;
+  top: -80px; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse, rgba(212,0,106,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.schedule-header { text-align: center; margin-bottom: 2.5rem; }
+.schedule-sub {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: rgba(255,250,245,0.45);
+  margin-top: 0.5rem;
+}
+
+.city-tabs {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+.city-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,250,245,0.5);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.65rem 1.5rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.city-tab:hover {
+  border-color: rgba(212,0,106,0.4);
+  color: rgba(255,250,245,0.8);
+}
+.city-tab.active {
+  background: linear-gradient(135deg, var(--magenta), var(--saffron));
+  border-color: transparent;
+  color: var(--white);
+  box-shadow: 0 4px 20px rgba(212,0,106,0.35);
+}
+.city-tab-emoji { font-size: 0.9rem; }
+
+.city-panel { max-width: 800px; margin: 0 auto; }
+
+.venue-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 2.25rem 2.5rem;
+  backdrop-filter: blur(10px);
+}
+.venue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.venue-name {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+.venue-address {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: rgba(255,250,245,0.4);
+  letter-spacing: 0.02em;
+}
+.venue-book-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--magenta), var(--saffron));
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.25rem;
+  border-radius: 50px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.venue-book-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.schedule-slots { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.slot {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: background 0.2s;
+}
+.slot:hover { background: rgba(255,255,255,0.06); }
+.slot.highlight {
+  background: rgba(212,0,106,0.08);
+  border-color: rgba(212,0,106,0.2);
+}
+.slot-day {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--white);
+  min-width: 100px;
+}
+.slot-divider {
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+}
+.slot-time {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: rgba(255,250,245,0.6);
+  white-space: nowrap;
+}
+.slot-pill {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  background: rgba(212,0,106,0.15);
+  border: 1px solid rgba(212,0,106,0.3);
+  color: var(--pink-light);
+  white-space: nowrap;
+}
+.slot-pill.weekend {
+  background: rgba(255,184,0,0.12);
+  border-color: rgba(255,184,0,0.3);
+  color: var(--gold);
+}
+
+@media (max-width: 900px) {
+  .venue-header { flex-direction: column; }
+  .slot { flex-wrap: wrap; gap: 0.5rem; }
+  .slot-divider { display: none; }
+  .schedule-section { padding: 4rem 1.5rem; }
+}
+
+/* ── CONTACT FORM ── */
+.contact-section {
+  background: var(--dark);
+  padding: 7rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.contact-section::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 55%;
+  transform: translate(-50%, -50%);
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,0,106,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 6rem;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.contact-body {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: rgba(255,250,245,0.45);
+  line-height: 1.75;
+  margin: 1rem 0 2.5rem;
+}
+.contact-details { display: flex; flex-direction: column; gap: 1.1rem; }
+.contact-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.83rem;
+  font-weight: 400;
+  color: rgba(255,250,245,0.45);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.contact-detail-item:hover { color: var(--white); }
+.contact-detail-icon {
+  font-size: 0.75rem;
+  color: var(--magenta);
+  font-style: normal;
+  width: 20px;
+  text-align: center;
+}
+
+/* Sleek floating label form */
+.contact-form { display: flex; flex-direction: column; gap: 0; }
+
+.sleek-field {
+  position: relative;
+  margin-bottom: 2rem;
+}
+.sleek-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 300;
+  padding: 0.75rem 0;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.sleek-textarea {
+  resize: none;
+  min-height: 90px;
+  line-height: 1.6;
+}
+#phone::placeholder { color: rgba(255,250,245,0.3); font-size: 0.82rem; }
+
+.sleek-input::placeholder { color: transparent; }
+
+.sleek-label {
+  position: absolute;
+  top: 0.75rem;
+  left: 0;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: rgba(255,250,245,0.3);
+  pointer-events: none;
+  transition: all 0.25s ease;
+  letter-spacing: 0.03em;
+}
+
+/* Float label up when focused or has value */
+.sleek-input:focus ~ .sleek-label,
+.sleek-input:not(:placeholder-shown) ~ .sleek-label {
+  top: -1rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--magenta);
+}
+
+.sleek-line {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--magenta), var(--saffron));
+  transition: width 0.35s ease;
+}
+.sleek-input:focus ~ .sleek-label ~ .sleek-line,
+.sleek-input:focus ~ .sleek-line { width: 100%; }
+
+.sleek-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  background: transparent;
+  border: 1px solid rgba(212,0,106,0.4);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: all 0.3s;
+}
+.sleek-submit:hover {
+  background: linear-gradient(135deg, var(--magenta), var(--saffron));
+  border-color: transparent;
+  box-shadow: 0 6px 24px rgba(212,0,106,0.3);
+  gap: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .contact-section { padding: 4rem 1.5rem; }
+  .sleek-submit { width: 100%; justify-content: center; }
+}
+
+/* ── MEMBERSHIP ── */
+.membership-section {
+  background: var(--dark);
+  padding: 6rem 3rem;
+}
+
+.partner-banners {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto 5rem;
+}
+.wellhub-banner::before {
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,168,100,0.15) 0%, transparent 70%) !important;
+}
+.wellhub-badge { background: #00A864 !important; }
+.wellhub-btn { background: #00A864 !important; }
+.wellhub-btn:hover { background: #008a52 !important; }
+
+@media (max-width: 900px) {
+  .partner-banners { grid-template-columns: 1fr; }
+}
+
+.classpass-banner {
+  text-align: center;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.classpass-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.classpass-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #4F52D9;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1.25rem;
+}
+.classpass-title {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.classpass-sub {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: rgba(255,250,245,0.55);
+  margin-bottom: 1.75rem;
+}
+.classpass-btn {
+  display: inline-block;
+  background: var(--charcoal, #1A0010);
+  background: #111;
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.classpass-btn:hover { opacity: 0.8; }
+
+.membership-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.dropin-wrap {
+  max-width: 900px;
+  margin: 0 auto 3rem;
+}
+.dropin-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,0,106,0.25);
+  border-radius: 20px;
+  padding: 2.25rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+.dropin-title {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0.4rem 0 1rem;
+}
+.dropin-right { text-align: center; flex-shrink: 0; }
+@media (max-width: 900px) { .dropin-right { text-align: left; } }
+.dropin-price {
+  font-family: var(--serif);
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--magenta), var(--saffron));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.dropin-price-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,250,245,0.4);
+  margin-top: 0.25rem;
+}
+
+.plan-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  background: rgba(255,123,0,0.1);
+  border: 1px solid rgba(255,123,0,0.25);
+  padding: 0.28rem 0.75rem;
+  border-radius: 50px;
+  margin-bottom: 0.5rem;
+}
+.plan-sub {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: rgba(255,250,245,0.4);
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+.plan-features {
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+.plan-features li {
+  font-size: 0.83rem;
+  font-weight: 300;
+  color: rgba(255,250,245,0.7);
+  padding: 0.5rem 0 0.5rem 1.2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  line-height: 1.55;
+}
+.plan-features li::before {
+  content: '✦';
+  color: var(--magenta);
+  font-size: 0.55rem;
+  position: absolute;
+  left: 0;
+  top: 0.65rem;
+}
+.plan-features li strong {
+  font-weight: 600;
+  color: var(--white);
+}
+.plan-pricing { margin-bottom: 1.5rem; }
+.dur-toggle, .type-toggle {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+.dur-btn, .type-btn {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,250,245,0.5);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.45rem 0.4rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+.dur-btn:hover, .type-btn:hover {
+  border-color: rgba(212,0,106,0.4);
+  color: rgba(255,250,245,0.8);
+}
+.dur-btn.active {
+  background: rgba(212,0,106,0.2);
+  border-color: var(--magenta);
+  color: var(--white);
+}
+.type-btn.active {
+  background: rgba(255,123,0,0.15);
+  border-color: var(--saffron);
+  color: var(--white);
+}
+.dur-btn.best { position: relative; }
+.type-label {
+  font-size: 0.7rem;
+  color: rgba(255,250,245,0.35);
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.04em;
+}
+
+.plan-duration {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgba(255,250,245,0.4);
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.04em;
+}
+.best-val {
+  background: rgba(255,184,0,0.15);
+  color: var(--gold);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 50px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-left: 0.3rem;
+}
+.plan-price {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--white);
+}
+.plan-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.85rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.plan-btn:hover {
+  background: linear-gradient(135deg, var(--magenta), var(--saffron));
+  border-color: transparent;
+}
+.featured .plan-btn {
+  background: linear-gradient(135deg, var(--magenta), var(--saffron));
+  border-color: transparent;
+}
+.featured .plan-btn:hover { opacity: 0.85; }
+.plan-disclaimer {
+  font-size: 0.68rem;
+  color: rgba(255,250,245,0.25);
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.pricing-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 2rem 1.75rem;
+  position: relative;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.pricing-card:hover { transform: translateY(-5px); }
+.pricing-card.featured {
+  border-color: rgba(212,0,106,0.5);
+  background: rgba(212,0,106,0.07);
+}
+.featured-ribbon {
+  position: absolute;
+  top: -1px; left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, var(--magenta), var(--saffron));
+  color: var(--white);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 1.1rem;
+  border-radius: 0 0 10px 10px;
+}
+
+@media (max-width: 900px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .dropin-card { flex-direction: column; text-align: left; }
+  .membership-section { padding: 4rem 1.5rem; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-img-stack { height: 360px; }
+  .classes-grid, .spots-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+  footer { padding: 3.5rem 1.5rem 2rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Holistic Rhythm</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="onboarding.html">Onboarding Guide</a></li>
+    <li><a href="#contact-form">Contact</a></li>
+    <li><a href="https://momence.com/sign-in?hostId=199629" target="_blank" class="nav-portal">Member Portal</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Mandala rings -->
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="ring"></div>
+
+  <!-- Floating particles -->
+  <div class="dot" style="width:6px;height:6px;background:var(--gold);opacity:0.6;top:20%;left:15%;animation-duration:5s;animation-delay:0s;"></div>
+  <div class="dot" style="width:4px;height:4px;background:var(--magenta);opacity:0.5;top:60%;left:8%;animation-duration:7s;animation-delay:1s;"></div>
+  <div class="dot" style="width:8px;height:8px;background:var(--saffron);opacity:0.4;top:35%;right:12%;animation-duration:6s;animation-delay:2s;"></div>
+  <div class="dot" style="width:5px;height:5px;background:var(--gold);opacity:0.5;top:75%;right:20%;animation-duration:8s;animation-delay:0.5s;"></div>
+  <div class="dot" style="width:6px;height:6px;background:var(--magenta);opacity:0.45;top:15%;right:30%;animation-duration:5.5s;animation-delay:3s;"></div>
+  <div class="dot" style="width:4px;height:4px;background:var(--saffron);opacity:0.6;top:80%;left:30%;animation-duration:9s;animation-delay:1.5s;"></div>
+
+  <p class="hero-eyebrow">Bollywood Dance Fitness · Frisco · McKinney · Coppell, TX</p>
+
+  <!-- Partner pills -->
+  <div class="hero-partners">
+    <span class="partner-pill classpass-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-1px"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      ClassPass Partner
+    </span>
+    <span class="partner-divider">·</span>
+    <span class="partner-pill wellhub-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-1px"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      Wellhub Partner
+    </span>
+  </div>
+
+  <h1 class="hero-title">
+    <span class="line1">Dance.</span>
+    <span class="line2">Groove.</span>
+    <span class="line3">Glow.</span>
+  </h1>
+
+  <p class="hero-sub">
+    High-energy Bollywood Zumba classes that blend cinematic choreography with serious fitness — for every body, every level.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#membership" class="btn-main">Join a Class</a>
+    <a href="#classes" class="btn-outline">See Offerings</a>
+  </div>
+
+
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="marquee-item">Bollywood Zumba</span>
+    <span class="marquee-item">Dance Fitness</span>
+    <span class="marquee-item">All Levels Welcome</span>
+    <span class="marquee-item">Nutrition Support</span>
+    <span class="marquee-item">Holistic Wellness</span>
+    <span class="marquee-item">Feel the Rhythm</span>
+    <span class="marquee-item">Frisco TX</span>
+    <span class="marquee-item">McKinney TX</span>
+    <span class="marquee-item">Coppell TX</span>
+    <span class="marquee-item">Bollywood Zumba</span>
+    <span class="marquee-item">Dance Fitness</span>
+    <span class="marquee-item">All Levels Welcome</span>
+    <span class="marquee-item">Nutrition Support</span>
+    <span class="marquee-item">Holistic Wellness</span>
+    <span class="marquee-item">Feel the Rhythm</span>
+    <span class="marquee-item">Frisco TX</span>
+    <span class="marquee-item">McKinney TX</span>
+    <span class="marquee-item">Coppell TX</span>
+    <span class="marquee-item">MasterClass</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="about-grid">
+    <div class="about-img-stack">
+      <div class="about-img-card main">
+        <img src="https://images.unsplash.com/photo-1541904845547-0eaf866de232?auto=format&fit=crop&w=700&q=80" alt="Bollywood dance class">
+      </div>
+      <div class="about-img-card secondary">
+        <img src="https://images.unsplash.com/photo-1658314755561-389d5660ee54?auto=format&fit=crop&w=500&q=80" alt="Fitness class energy">
+      </div>
+      <div class="about-badge-float">
+        <div class="b-num">5★</div>
+        <div class="b-txt">Rated Classes</div>
+      </div>
+    </div>
+    <div>
+      <span class="section-tag">A Short Story About Us</span>
+      <h2 class="section-title">Hey, you <span class="gradient-text">fierce trailblazers!</span></h2>
+      <p class="about-body">
+        We kicked off Holistic Rhythm with one sassy goal: <em style="color:var(--gold)">anybody can dance — no excuses, no gatekeeping.</em> Just follow along, darling, and sweat with swag that'll make heads turn!
+      </p>
+      <p class="about-body">
+        Tired of that snooze-fest gym routine? Wake up and say hello to Bollywood Dance Fitness — where we blast the beats, drop thumkas like bombs, and turn every sweat sesh into a fierce fiesta of flair and fire.
+      </p>
+      <p class="about-body">
+        Zero judgment. Pure empowerment. Whether you're fumbling your first twirl or owning the floor like a boss — we dance like divas, slay calories with attitude, and banish boredom to the back row.
+      </p>
+      <p class="about-body" style="color:var(--gold);font-style:italic;font-weight:500;">
+        Let's groove, you icon — your body's begging for this bold bash! 🔥
+      </p>
+      <div class="about-stats">
+        <div class="about-stat">
+          <span class="stat-num">150+</span>
+          <span class="stat-lbl">Happy Clients</span>
+        </div>
+        <div class="about-stat">
+          <span class="stat-num">15+</span>
+          <span class="stat-lbl">Years of Instructor Experience</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSES -->
+<section id="classes" class="classes-section">
+  <div class="classes-header">
+    <span class="section-tag">What We Offer</span>
+    <h2 class="section-title">Find your <span class="gradient-text">rhythm</span></h2>
+  </div>
+  <div class="classes-grid">
+    <div class="class-card">
+      <span class="class-emoji">🎬</span>
+      <p class="class-tag">Signature Class</p>
+      <h3 class="class-name">Bollywood Zumba</h3>
+      <p class="class-desc">The heart of Holistic Rhythm — cinematic Bollywood choreography fused with Zumba-style cardio intervals. Sweat-inducing, soul-filling, and endlessly fun.</p>
+      <a href="#membership" class="class-link">Reserve a spot →</a>
+    </div>
+    <div class="class-card">
+      <span class="class-emoji">🏆</span>
+      <p class="class-tag">Intensive</p>
+      <h3 class="class-name">MasterClass Workshop</h3>
+      <p class="class-desc">Deep-dive sessions to sharpen technique, learn full choreography, and connect with a passionate dance community pushing their limits.</p>
+      <a href="#join" class="class-link">Learn more →</a>
+    </div>
+    <div class="class-card">
+      <span class="class-emoji">✨</span>
+      <p class="class-tag">Membership</p>
+      <h3 class="class-name">Monthly Plans</h3>
+      <p class="class-desc">Flexible tiers from drop-in to unlimited. Includes nutrition guidance, community access, and priority booking before spots fill up.</p>
+      <a href="#membership" class="class-link">View pricing →</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="reviews-header">
+    <span class="section-tag">Google Reviews</span>
+    <h2 class="section-title">What our <span class="gradient-text">community says</span></h2>
+    <div class="google-badge">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      <span>5.0</span>
+      <span class="g-stars">★★★★★</span>
+      <span class="g-count">· 6 reviews</span>
+    </div>
+  </div>
+
+  <div class="carousel-track-wrap">
+    <div class="carousel-track" id="reviewTrack">
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"This dance studio is an absolute gem! The Bollywood song selection is vibrant and full of energy, making every class feel like a celebration. Prerana is incredibly talented, patient, and encouraging — she breaks down each move so it's easy to follow while keeping the fun alive."</p>
+        <div class="review-author">
+          <div class="review-avatar">RR</div>
+          <div>
+            <p class="review-name">Raj Reddy</p>
+            <p class="review-source">Google Review</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I've been loving this Bollywood Cardio dance class! The vibe is super fun and upbeat, and the moves are a great mix of all types of songs. The instructor keeps the energy high the whole time. It's such a fun way to stay active — I look forward to it every week. Love it ❤️"</p>
+        <div class="review-author">
+          <div class="review-avatar">SM</div>
+          <div>
+            <p class="review-name">Shveta Misra</p>
+            <p class="review-source">Google Review</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Can't say enough great things about this class! From the moment you enter, the energy in the room is contagious. The instructors are amazing. It feels more like a dance party than a workout."</p>
+        <div class="review-author">
+          <div class="review-avatar">AA</div>
+          <div>
+            <p class="review-name">Anju Abraham</p>
+            <p class="review-source">Google Review</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"AN HOUR OF AN AWESOME WORKOUT — this is my happy place! I absolutely look forward to every Saturday noon because I dance on Bollywood songs and burn at least 400 calories! And no, you do not need dance experience. It's truly an hour of fun, sweat, and a ton of dancing!"</p>
+        <div class="review-author">
+          <div class="review-avatar">AJ</div>
+          <div>
+            <p class="review-name">Aanchal Jain</p>
+            <p class="review-source">Google Review</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I attended for the first time and it was such a wonderful experience! They had a special Mother's Day celebration where moms and kids were invited. I went with my daughter — it felt really special 😊 Full of energy, high intensity, and set to super fun Bollywood songs. Not just a dance class, but a joyful bonding experience!"</p>
+        <div class="review-author">
+          <div class="review-avatar">DS</div>
+          <div>
+            <p class="review-name">Deepika Srivastava</p>
+            <p class="review-source">Google Review</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Holistic Rhythm Coppell is the absolute highlight of my weekend! The instructor is amazing — her energy is infectious, her song selection is seriously the best, and her choreography is phenomenal. Every class is packed with high-energy moves and an incredibly fun vibe. If you want a workout that feels more like a party, this is it!"</p>
+        <div class="review-author">
+          <div class="review-avatar">SS</div>
+          <div>
+            <p class="review-name">Sandala Siddiqui</p>
+            <p class="review-source">Google Review</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Duplicates for seamless loop -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"This dance studio is an absolute gem! The Bollywood song selection is vibrant and full of energy, making every class feel like a celebration. Prerana is incredibly talented, patient, and encouraging — she breaks down each move so it's easy to follow while keeping the fun alive."</p>
+        <div class="review-author">
+          <div class="review-avatar">RR</div>
+          <div>
+            <p class="review-name">Raj Reddy</p>
+            <p class="review-source">Google Review</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I've been loving this Bollywood Cardio dance class! The vibe is super fun and upbeat, and the moves are a great mix of all types of songs. The instructor keeps the energy high the whole time. It's such a fun way to stay active — I look forward to it every week. Love it ❤️"</p>
+        <div class="review-author">
+          <div class="review-avatar">SM</div>
+          <div>
+            <p class="review-name">Shveta Misra</p>
+            <p class="review-source">Google Review</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Can't say enough great things about this class! From the moment you enter, the energy in the room is contagious. The instructors are amazing. It feels more like a dance party than a workout."</p>
+        <div class="review-author">
+          <div class="review-avatar">AA</div>
+          <div>
+            <p class="review-name">Anju Abraham</p>
+            <p class="review-source">Google Review</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Dots -->
+  <div class="carousel-dots" id="carouselDots">
+    <span class="cdot active" data-i="0"></span>
+    <span class="cdot" data-i="1"></span>
+    <span class="cdot" data-i="2"></span>
+    <span class="cdot" data-i="3"></span>
+    <span class="cdot" data-i="4"></span>
+    <span class="cdot" data-i="5"></span>
+  </div>
+
+  <script>
+    const track = document.getElementById('reviewTrack');
+    const dots = document.querySelectorAll('.cdot');
+    const total = 6;
+    const cardW = 360 + 24;
+    let current = 0;
+    let autoTimer;
+    let isDragging = false;
+    let startX = 0;
+    let dragDelta = 0;
+
+    function goTo(index) {
+      current = ((index % total) + total) % total;
+      track.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+      track.style.transform = `translateX(-${current * cardW}px)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function next() { goTo(current + 1); }
+    autoTimer = setInterval(next, 3500);
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        clearInterval(autoTimer);
+        goTo(parseInt(dot.dataset.i));
+        autoTimer = setInterval(next, 3500);
+      });
+    });
+
+    // Mouse drag
+    track.style.cursor = 'grab';
+    track.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      startX = e.clientX;
+      dragDelta = 0;
+      track.style.transition = 'none';
+      track.style.cursor = 'grabbing';
+      clearInterval(autoTimer);
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      dragDelta = e.clientX - startX;
+      track.style.transform = `translateX(${-(current * cardW) + dragDelta}px)`;
+    });
+    window.addEventListener('mouseup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      track.style.cursor = 'grab';
+      if (dragDelta < -60) goTo(current + 1);
+      else if (dragDelta > 60) goTo(current - 1);
+      else goTo(current);
+      autoTimer = setInterval(next, 3500);
+    });
+
+    // Touch swipe
+    track.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+      dragDelta = 0;
+      track.style.transition = 'none';
+      clearInterval(autoTimer);
+    }, { passive: true });
+    track.addEventListener('touchmove', (e) => {
+      dragDelta = e.touches[0].clientX - startX;
+      track.style.transform = `translateX(${-(current * cardW) + dragDelta}px)`;
+    }, { passive: true });
+    track.addEventListener('touchend', () => {
+      if (dragDelta < -60) goTo(current + 1);
+      else if (dragDelta > 60) goTo(current - 1);
+      else goTo(current);
+      autoTimer = setInterval(next, 3500);
+    });
+
+    // Trackpad / mouse wheel
+    let wheelTimer;
+    track.closest('.reviews-section').addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        e.preventDefault();
+        clearInterval(autoTimer);
+        clearTimeout(wheelTimer);
+        if (e.deltaX > 40) goTo(current + 1);
+        else if (e.deltaX < -40) goTo(current - 1);
+        wheelTimer = setTimeout(() => { autoTimer = setInterval(next, 3500); }, 2000);
+      }
+    }, { passive: false });
+
+    // Pause auto on hover
+    track.addEventListener('mouseenter', () => { if (!isDragging) clearInterval(autoTimer); });
+    track.addEventListener('mouseleave', () => { if (!isDragging) autoTimer = setInterval(next, 3500); });
+  </script>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule" class="schedule-section">
+  <div class="schedule-header">
+    <span class="section-tag">Weekly Schedule</span>
+    <h2 class="section-title">Find your <span class="gradient-text">class</span></h2>
+    <p class="schedule-sub">Three cities. One vibe. Pick your location and show up. 💃</p>
+  </div>
+
+  <!-- City Tabs -->
+  <div class="city-tabs">
+    <button class="city-tab active" data-city="frisco">
+      <span class="city-tab-emoji">📍</span> Frisco
+    </button>
+    <button class="city-tab" data-city="coppell">
+      <span class="city-tab-emoji">📍</span> Coppell
+    </button>
+    <button class="city-tab" data-city="mckinney">
+      <span class="city-tab-emoji">📍</span> McKinney / Allen
+    </button>
+  </div>
+
+  <!-- FRISCO -->
+  <div class="city-panel active" id="city-frisco">
+    <div class="venue-card">
+      <div class="venue-header">
+        <div>
+          <p class="venue-name">Richwood Academy</p>
+          <p class="venue-address">📌 4633 Coit Rd #310, Frisco, TX 75035</p>
+        </div>
+        <a href="#membership" class="venue-book-btn">Book Now →</a>
+      </div>
+      <div class="schedule-slots">
+        <div class="slot">
+          <span class="slot-day">Monday</span>
+          <span class="slot-divider"></span>
+          <span class="slot-time">6:10 PM – 7:10 PM</span>
+          <span class="slot-pill">Zumba</span>
+        </div>
+        <div class="slot">
+          <span class="slot-day">Wednesday</span>
+          <span class="slot-divider"></span>
+          <span class="slot-time">6:10 PM – 7:10 PM</span>
+          <span class="slot-pill">Zumba</span>
+        </div>
+        <div class="slot highlight">
+          <span class="slot-day">Sunday</span>
+          <span class="slot-divider"></span>
+          <span class="slot-time">9:00 AM – 10:00 AM</span>
+          <span class="slot-pill weekend">Weekend Groove</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COPPELL -->
+  <div class="city-panel" id="city-coppell" style="display:none">
+    <div class="venue-card">
+      <div class="venue-header">
+        <div>
+          <p class="venue-name">Guru Parampara School of Arts</p>
+          <p class="venue-address">📌 773 S MacArthur Blvd #215, Coppell, TX 75019</p>
+        </div>
+        <a href="#membership" class="venue-book-btn">Book Now →</a>
+      </div>
+      <div class="schedule-slots">
+        <div class="slot highlight">
+          <span class="slot-day">Saturday</span>
+          <span class="slot-divider"></span>
+          <span class="slot-time">12:00 PM – 1:00 PM</span>
+          <span class="slot-pill weekend">Weekend Groove</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MCKINNEY/ALLEN -->
+  <div class="city-panel" id="city-mckinney" style="display:none">
+    <div class="venue-card">
+      <div class="venue-header">
+        <div>
+          <p class="venue-name">Stacy Montessori Academy</p>
+          <p class="venue-address">📌 5400 Stacy Rd, McKinney, TX 75070</p>
+        </div>
+        <a href="#membership" class="venue-book-btn">Book Now →</a>
+      </div>
+      <div class="schedule-slots">
+        <div class="slot">
+          <span class="slot-day">Wednesday</span>
+          <span class="slot-divider"></span>
+          <span class="slot-time">6:00 PM – 7:00 PM</span>
+          <span class="slot-pill">Zumba</span>
+        </div>
+        <div class="slot highlight">
+          <span class="slot-day">Saturday</span>
+          <span class="slot-divider"></span>
+          <span class="slot-time">11:30 AM – 12:30 PM</span>
+          <span class="slot-pill weekend">Weekend Groove</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.city-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.city-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.city-panel').forEach(p => p.style.display = 'none');
+        tab.classList.add('active');
+        document.getElementById('city-' + tab.dataset.city).style.display = '';
+      });
+    });
+  </script>
+</section>
+
+<!-- SPOTS -->
+<section id="spots" class="spots-section">
+  <div class="spots-header">
+    <span class="section-tag">Current Availability</span>
+    <h2 class="section-title">Grab your <span class="gradient-text">spot</span></h2>
+    <p style="color:rgba(255,250,245,0.45);font-size:0.9rem;font-weight:300;margin-top:0.5rem;">Classes are intimate by design. Seats go fast.</p>
+  </div>
+  <div class="spots-grid">
+    <div class="spot-card few">
+      <p class="spot-venue">Richwood Academy</p>
+      <p class="spot-loc">Frisco, TX</p>
+      <p class="spot-address">📌 4633 Coit Rd #310, Frisco, TX 75035</p>
+      <p class="spot-num">8</p>
+      <p class="spot-label">spots remaining</p>
+      <span class="spot-badge"><span class="spot-badge-dot"></span>Filling Fast</span>
+    </div>
+    <div class="spot-card few">
+      <p class="spot-venue">Stacy Montessori</p>
+      <p class="spot-loc">McKinney, TX</p>
+      <p class="spot-address">📌 5400 Stacy Rd, McKinney, TX 75070</p>
+      <p class="spot-num">5</p>
+      <p class="spot-label">spots remaining</p>
+      <span class="spot-badge"><span class="spot-badge-dot"></span>Filling Fast</span>
+    </div>
+    <div class="spot-card open">
+      <p class="spot-venue">Guru Parampara</p>
+      <p class="spot-loc">Coppell, TX</p>
+      <p class="spot-address">📌 773 S MacArthur Blvd #215, Coppell, TX 75019</p>
+      <p class="spot-num">3</p>
+      <p class="spot-label">spots remaining</p>
+      <span class="spot-badge"><span class="spot-badge-dot"></span>Nearly Full</span>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:3rem;">
+    <a href="#membership" class="btn-main">Book My Spot</a>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership" class="membership-section">
+
+  <!-- Section Header -->
+  <div class="membership-header">
+    <span class="section-tag">Choose Your Weekly Flow</span>
+    <h2 class="section-title">Pick your <span class="gradient-text">plan</span></h2>
+    <p style="color:rgba(255,250,245,0.45);font-size:0.9rem;font-weight:300;margin-top:0.5rem;">All plans include access to any location — Frisco, McKinney & Coppell.</p>
+  </div>
+
+  <!-- Drop-in card -->
+  <div class="dropin-wrap">
+    <div class="dropin-card">
+      <div class="dropin-left">
+        <span class="plan-tag">Trial</span>
+        <h3 class="dropin-title">Drop-In Class</h3>
+        <ul class="plan-features">
+          <li>Access to classes at any location</li>
+          <li>1 class · Classes as per schedule</li>
+          <li>Trial class — $20 value</li>
+          <li>Trial fee is refundable if you sign up for a membership by the next day</li>
+          <li>⏳ Expires in 30 days</li>
+        </ul>
+      </div>
+      <div class="dropin-right">
+        <p class="dropin-price">$20</p>
+        <p class="dropin-price-label">one-time trial</p>
+        <a href="https://momence.com/m/807234" target="_blank" class="btn-main" style="margin-top:1.25rem;display:inline-block;">Book my Trial</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pricing tiers -->
+  <div class="pricing-grid">
+
+    <!-- STARTER FLOW -->
+    <div class="pricing-card" id="card-starter">
+      <span class="plan-tag">Starter Flow</span>
+      <p class="plan-sub">Perfect for beginners</p>
+
+      <!-- 1 Month features -->
+      <ul class="plan-features" id="starter-features-1">
+        <li>Package includes <strong>4 classes</strong></li>
+        <li><strong>1 class per week for 4 weeks</strong> at any Holistic Rhythm location</li>
+        <li>Access to Member-priced community event entry</li>
+        <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
+      </ul>
+      <!-- 3 Month features -->
+      <ul class="plan-features" id="starter-features-3" style="display:none">
+        <li>Package includes <strong>12 classes</strong></li>
+        <li><strong>1 class per week for 12 weeks</strong> at any Holistic Rhythm location</li>
+        <li>Event discounts, exclusive swag, and a fat-loss nutrition plan included</li>
+        <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
+      </ul>
+      <!-- 6 Month features -->
+      <ul class="plan-features" id="starter-features-6" style="display:none">
+        <li>Package includes <strong>24 classes</strong></li>
+        <li><strong>1 class per week for 24 weeks</strong> at any Holistic Rhythm location</li>
+        <li>Event discounts, exclusive swag, and a fat-loss nutrition plan included</li>
+        <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
+      </ul>
+      <!-- 12 Month features -->
+      <ul class="plan-features" id="starter-features-12" style="display:none">
+        <li>Package includes <strong>48 classes</strong></li>
+        <li><strong>1 class per week for 48 weeks</strong> at any Holistic Rhythm location</li>
+        <li>Includes 3 free events annually (you +1), 2 swag items, a nutrition plan, and two 30-minute nutrition consults</li>
+        <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
+      </ul>
+
+      <!-- Duration picker -->
+      <div class="dur-toggle" data-card="starter">
+        <button class="dur-btn active" data-dur="1">1 mo</button>
+        <button class="dur-btn" data-dur="3">3 mo</button>
+        <button class="dur-btn" data-dur="6">6 mo</button>
+        <button class="dur-btn best" data-dur="12">12 mo ✦</button>
+      </div>
+      <!-- Type toggle -->
+      <div class="type-toggle" data-card="starter">
+        <button class="type-btn active" data-type="one">⚡ Pay Once</button>
+        <button class="type-btn" data-type="sub">🔄 Subscription</button>
+      </div>
+      <div class="plan-pricing">
+        <p class="type-label" id="starter-type-label">One-time · No renewal</p>
+        <p class="plan-price" id="starter-price">$59<span style="font-size:1rem;font-weight:400;opacity:0.5"> total</span></p>
+      </div>
+      <a href="https://momence.com/m/781162" target="_blank" class="plan-btn" id="starter-cta">Choose Plan</a>
+      <p class="plan-disclaimer">Please note that a 4 week notice is required to cancel or disable your subscription.</p>
+    </div>
+
+    <!-- MOMENTUM BUILDER -->
+    <div class="pricing-card featured" id="card-momentum">
+      <div class="featured-ribbon">Most Popular</div>
+      <span class="plan-tag">Momentum Builder</span>
+      <p class="plan-sub">Build consistency &amp; confidence</p>
+
+      <ul class="plan-features" id="momentum-features-1">
+        <li>Package includes <strong>8 classes</strong></li>
+        <li><strong>2 classes per week for 4 weeks</strong> at any Holistic Rhythm location</li>
+        <li>Access to Member-priced community event entry</li>
+        <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
+      </ul>
+      <ul class="plan-features" id="momentum-features-3" style="display:none">
+        <li>Package includes <strong>24 classes</strong></li>
+        <li><strong>2 classes per week for 12 weeks</strong> at any Holistic Rhythm location</li>
+        <li>Event discounts, exclusive swag, and a fat-loss nutrition plan included</li>
+        <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
+      </ul>
+      <ul class="plan-features" id="momentum-features-6" style="display:none">
+        <li>Package includes <strong>48 classes</strong></li>
+        <li><strong>2 classes per week for 24 weeks</strong> at any Holistic Rhythm location</li>
+        <li>Event discounts, exclusive swag, and a fat-loss nutrition plan included</li>
+        <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
+      </ul>
+      <ul class="plan-features" id="momentum-features-12" style="display:none">
+        <li>Package includes <strong>96 classes</strong></li>
+        <li><strong>2 classes per week for 48 weeks</strong> at any Holistic Rhythm location</li>
+        <li>Includes 3 free events annually (you +1), 2 swag items, a nutrition plan, and two 30-minute nutrition consults</li>
+        <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
+      </ul>
+
+      <div class="dur-toggle" data-card="momentum">
+        <button class="dur-btn active" data-dur="1">1 mo</button>
+        <button class="dur-btn" data-dur="3">3 mo</button>
+        <button class="dur-btn" data-dur="6">6 mo</button>
+        <button class="dur-btn best" data-dur="12">12 mo ✦</button>
+      </div>
+      <div class="type-toggle" data-card="momentum">
+        <button class="type-btn active" data-type="one">⚡ Pay Once</button>
+        <button class="type-btn" data-type="sub">🔄 Subscription</button>
+      </div>
+      <div class="plan-pricing">
+        <p class="type-label" id="momentum-type-label">One-time · No renewal</p>
+        <p class="plan-price" id="momentum-price">$99<span style="font-size:1rem;font-weight:400;opacity:0.5"> total</span></p>
+      </div>
+      <a href="https://momence.com/m/781167" target="_blank" class="plan-btn" id="momentum-cta">Choose Plan</a>
+      <p class="plan-disclaimer">Please note that a 4 week notice is required to cancel or disable your subscription.</p>
+    </div>
+
+    <!-- POWER PROGRESS -->
+    <div class="pricing-card" id="card-power">
+      <span class="plan-tag">Power Progress</span>
+      <p class="plan-sub">Stronger, fitter, bolder</p>
+
+      <ul class="plan-features" id="power-features-1">
+        <li>Package includes <strong>12 classes</strong></li>
+        <li><strong>3 classes per week for 4 weeks</strong> at any Holistic Rhythm location</li>
+        <li>Access to Member-priced community event entry</li>
+        <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
+      </ul>
+      <ul class="plan-features" id="power-features-3" style="display:none">
+        <li>Package includes <strong>36 classes</strong></li>
+        <li><strong>3 classes per week for 12 weeks</strong> at any Holistic Rhythm location</li>
+        <li>Event discounts, exclusive swag, and a fat-loss nutrition plan included</li>
+        <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
+      </ul>
+      <ul class="plan-features" id="power-features-6" style="display:none">
+        <li>Package includes <strong>72 classes</strong></li>
+        <li><strong>3 classes per week for 24 weeks</strong> at any Holistic Rhythm location</li>
+        <li>Event discounts, exclusive swag, and a fat-loss nutrition plan included</li>
+        <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
+      </ul>
+      <ul class="plan-features" id="power-features-12" style="display:none">
+        <li>Package includes <strong>144 classes</strong></li>
+        <li><strong>3 classes per week for 48 weeks</strong> at any Holistic Rhythm location</li>
+        <li>Includes 3 free events annually (you +1), 2 swag items, a nutrition plan, and two 30-minute nutrition consults</li>
+        <li>Discounted pricing available with <strong>recurring auto-pay</strong></li>
+      </ul>
+
+      <div class="dur-toggle" data-card="power">
+        <button class="dur-btn active" data-dur="1">1 mo</button>
+        <button class="dur-btn" data-dur="3">3 mo</button>
+        <button class="dur-btn" data-dur="6">6 mo</button>
+        <button class="dur-btn best" data-dur="12">12 mo ✦</button>
+      </div>
+      <div class="type-toggle" data-card="power">
+        <button class="type-btn active" data-type="one">⚡ Pay Once</button>
+        <button class="type-btn" data-type="sub">🔄 Subscription</button>
+      </div>
+      <div class="plan-pricing">
+        <p class="type-label" id="power-type-label">One-time · No renewal</p>
+        <p class="plan-price" id="power-price">$149<span style="font-size:1rem;font-weight:400;opacity:0.5"> total</span></p>
+      </div>
+      <a href="https://momence.com/m/781175" target="_blank" class="plan-btn" id="power-cta">Choose Plan</a>
+      <p class="plan-disclaimer">Please note that a 4 week notice is required to cancel or disable your subscription.</p>
+    </div>
+
+  </div>
+
+  <script>
+    // Starter Flow config
+    const starterConfig = {
+      1:  { sub: { price: 56,  label: '/mo',    url: 'https://momence.com/m/781224', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 59,  label: ' total', url: 'https://momence.com/m/781162', note: 'One-time · No renewal' } },
+      3:  { sub: { price: 113, label: '/3 mo',  url: 'https://momence.com/m/781227', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 119, label: ' total', url: 'https://momence.com/m/781165', note: 'One-time · No renewal' } },
+      6:  { sub: { price: 226, label: '/6 mo',  url: 'https://momence.com/m/852900', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 238, label: ' total', url: 'https://momence.com/m/852898', note: 'One-time · No renewal' } },
+      12: { sub: { price: 452, label: '/yr',    url: 'https://momence.com/m/807458', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 476, label: ' total', url: 'https://momence.com/m/807455', note: 'One-time · No renewal' } }
+    };
+
+    const momentumConfig = {
+      1:  { sub: { price: 94,  label: '/mo',    url: 'https://momence.com/m/781236', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 99,  label: ' total', url: 'https://momence.com/m/781167', note: 'One-time · No renewal' } },
+      3:  { sub: { price: 179, label: '/3 mo',  url: 'https://momence.com/m/781237', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 189, label: ' total', url: 'https://momence.com/m/781168', note: 'One-time · No renewal' } },
+      6:  { sub: { price: 358, label: '/6 mo',  url: 'https://momence.com/m/852901', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 378, label: ' total', url: 'https://momence.com/m/852903', note: 'One-time · No renewal' } },
+      12: { sub: { price: 718, label: '/yr',    url: 'https://momence.com/m/807459', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 756, label: ' total', url: 'https://momence.com/m/807456', note: 'One-time · No renewal' } }
+    };
+
+    const powerConfig = {
+      1:  { sub: { price: 141,  label: '/mo',    url: 'https://momence.com/m/807230', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 149,  label: ' total', url: 'https://momence.com/m/781175', note: 'One-time · No renewal' } },
+      3:  { sub: { price: 255,  label: '/3 mo',  url: 'https://momence.com/m/807231', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 269,  label: ' total', url: 'https://momence.com/m/781173', note: 'One-time · No renewal' } },
+      6:  { sub: { price: 510,  label: '/6 mo',  url: 'https://momence.com/m/852906', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 538,  label: ' total', url: 'https://momence.com/m/852904', note: 'One-time · No renewal' } },
+      12: { sub: { price: 1038, label: '/yr',    url: 'https://momence.com/m/807460', note: 'Auto-renews · Cancel with 4 weeks notice' },
+             one: { price: 1070, label: ' total', url: 'https://momence.com/m/807457', note: 'One-time · No renewal' } }
+    };
+
+    const configs = { starter: starterConfig, momentum: momentumConfig, power: powerConfig };
+    const state = { starter: { dur: 1, type: 'one' }, momentum: { dur: 1, type: 'one' }, power: { dur: 1, type: 'one' } };
+
+    function updateCard(card) {
+      const s = state[card];
+      const cfg = configs[card][s.dur][s.type];
+      document.getElementById(card + '-price').innerHTML =
+        '$' + cfg.price.toLocaleString() + '<span style="font-size:1rem;font-weight:400;opacity:0.5">' + cfg.label + '</span>';
+      document.getElementById(card + '-type-label').textContent = cfg.note;
+      document.getElementById(card + '-cta').href = cfg.url;
+
+      // Toggle feature lists for starter
+      if (card === 'starter') {
+        [1, 3, 6, 12].forEach(d => {
+          const el = document.getElementById('starter-features-' + d);
+          if (el) el.style.display = (d === s.dur) ? '' : 'none';
+        });
+      }
+      // Toggle feature lists for momentum
+      if (card === 'momentum') {
+        [1, 3, 6, 12].forEach(d => {
+          const el = document.getElementById('momentum-features-' + d);
+          if (el) el.style.display = (d === s.dur) ? '' : 'none';
+        });
+      }
+      // Toggle feature lists for power
+      if (card === 'power') {
+        [1, 3, 6, 12].forEach(d => {
+          const el = document.getElementById('power-features-' + d);
+          if (el) el.style.display = (d === s.dur) ? '' : 'none';
+        });
+      }
+    }
+
+    document.querySelectorAll('.dur-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.dur-toggle').dataset.card;
+        btn.closest('.dur-toggle').querySelectorAll('.dur-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state[card].dur = parseInt(btn.dataset.dur);
+        updateCard(card);
+      });
+    });
+
+    document.querySelectorAll('.type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.type-toggle').dataset.card;
+        btn.closest('.type-toggle').querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state[card].type = btn.dataset.type;
+        updateCard(card);
+      });
+    });
+  </script>
+</section>
+
+<!-- PARTNER BANNERS -->
+<section style="background:var(--dark2);padding:4rem 3rem;">
+  <div class="partner-banners">
+
+    <div class="classpass-banner">
+      <div class="classpass-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px;margin-right:6px"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" fill="currentColor"/></svg>
+        ClassPass Partner
+      </div>
+      <h2 class="classpass-title">Classpass Wellness Partner</h2>
+      <p class="classpass-sub">Holistic Rhythm is now a ClassPass Partner — book directly through the app!</p>
+      <a href="https://classpass.com" target="_blank" class="classpass-btn">Book from ClassPass</a>
+    </div>
+
+    <div class="classpass-banner wellhub-banner">
+      <div class="classpass-badge wellhub-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px;margin-right:6px"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/></svg>
+        Wellhub Partner
+      </div>
+      <h2 class="classpass-title">Wellhub Wellness Partner</h2>
+      <p class="classpass-sub">Also available on Wellhub — access Holistic Rhythm classes through your corporate wellness benefit!</p>
+      <a href="https://wellhub.com" target="_blank" class="classpass-btn wellhub-btn">Book from Wellhub</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="contact-form" class="contact-section">
+  <div class="contact-inner">
+
+    <div class="contact-left">
+      <span class="section-tag">Say Hello</span>
+      <h2 class="section-title">Let's <span class="gradient-text">talk.</span></h2>
+      <p class="contact-body">Questions about classes, spots, or memberships? We'd love to hear from you.</p>
+      <div class="contact-details">
+        <a href="mailto:team@myholisticrhythm.com" class="contact-detail-item">
+          <span class="contact-detail-icon">✉</span>
+          team@myholisticrhythm.com
+        </a>
+        <a href="tel:4692138009" class="contact-detail-item">
+          <span class="contact-detail-icon">↗</span>
+          469-213-8009
+        </a>
+        <span class="contact-detail-item">
+          <span class="contact-detail-icon">◈</span>
+          Frisco · McKinney · Coppell, TX
+        </span>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <form class="contact-form" action="https://formsubmit.co/team@myholisticrhythm.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from myholisticrhythm.com">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://www.myholisticrhythm.com#contact-form">
+
+        <div class="sleek-field">
+          <input type="text" name="name" class="sleek-input" placeholder=" " required>
+          <label class="sleek-label">Full Name</label>
+          <span class="sleek-line"></span>
+        </div>
+        <div class="sleek-field">
+          <input type="email" name="email" class="sleek-input" placeholder=" " required>
+          <label class="sleek-label">Email Address</label>
+          <span class="sleek-line"></span>
+        </div>
+        <div class="sleek-field">
+          <input type="tel" name="phone" id="phone" class="sleek-input" placeholder="Phone Number *" required>
+          <span class="sleek-line"></span>
+          <span class="phone-error" id="phone-error" style="display:none;font-size:0.7rem;color:var(--magenta);margin-top:0.3rem;letter-spacing:0.05em;">⚠ Phone number is required</span>
+        </div>
+        <div class="sleek-field">
+          <textarea name="message" class="sleek-input sleek-textarea" placeholder=" " required></textarea>
+          <label class="sleek-label">Message</label>
+          <span class="sleek-line"></span>
+        </div>
+        <button type="submit" class="sleek-submit">
+          <span>Send it</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+      <script>
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+          const phone = document.getElementById('phone');
+          const err = document.getElementById('phone-error');
+          if (!phone.value.trim()) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            phone.style.borderBottomColor = 'var(--magenta)';
+            err.style.display = 'block';
+            phone.focus();
+            setTimeout(() => {
+              err.style.display = 'none';
+              phone.style.borderBottomColor = '';
+            }, 4000);
+            return false;
+          }
+        });
+      </script>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-top">
+    <div>
+      <p class="footer-logo">Holistic Rhythm</p>
+      <p class="footer-tagline">Energizing lives through Bollywood dance fitness, joyful movement, and holistic wellness across Frisco, McKinney, and Coppell, TX.</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/myholisticrhythm/" class="footer-social" target="_blank">Instagram</a>
+        <a href="https://www.facebook.com/myholisticrhythm" class="footer-social" target="_blank">Facebook</a>
+      </div>
+      <form action="https://formsubmit.co/team@myholisticrhythm.com" method="POST" style="margin-top:2rem;">
+        <input type="hidden" name="_subject" value="New newsletter subscriber - Holistic Rhythm">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://www.myholisticrhythm.com">
+        <input type="hidden" name="message" value="New subscriber signed up via the website footer.">
+        <div class="newsletter-row">
+          <input type="email" name="email" class="nl-input" placeholder="Your email" required>
+          <button type="submit" class="nl-btn">Subscribe</button>
+        </div>
+      </form>
+    </div>
+    <div class="footer-col">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#classes">Classes</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#membership">Pricing</a></li>
+        <li><a href="onboarding.html">Onboarding Guide</a></li>
+        <li><a href="#">MasterClass</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <p class="footer-contact-item">hello@myholisticrhythm.com</p>
+      <p class="footer-contact-item">469-213-8009</p>
+
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 PepperJack28 LLC. All rights reserved.</p>
+    <p class="footer-copy">Powered by Underhood Marketers</p>
+  </div>
+</footer>
+
+</body>
+</html>
