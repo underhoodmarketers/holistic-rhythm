@@ -2211,13 +2211,13 @@ footer {
     <p style="color:rgba(255,250,245,0.45);font-size:0.9rem;font-weight:300;margin-top:0.5rem;">Classes are intimate by design. Seats go fast.</p>
   </div>
   <div class="spots-grid">
-    <div class="spot-card open" data-location-id="1">
+    <div class="spot-card few" data-location-id="1">
       <p class="spot-venue">Richwood Academy</p>
       <p class="spot-loc">Frisco, TX</p>
       <p class="spot-address">📌 4633 Coit Rd #310, Frisco, TX 75035</p>
-      <p class="spot-num">3</p>
+      <p class="spot-num">2</p>
       <p class="spot-label">spots remaining</p>
-      <span class="spot-badge"><span class="spot-badge-dot"></span><span class="spot-badge-text">Nearly Full</span></span>
+      <span class="spot-badge"><span class="spot-badge-dot"></span><span class="spot-badge-text">Filling Fast</span></span>
     </div>
     <div class="spot-card few" data-location-id="2">
       <p class="spot-venue">Stacy Montessori</p>
@@ -2227,20 +2227,20 @@ footer {
       <p class="spot-label">spots remaining</p>
       <span class="spot-badge"><span class="spot-badge-dot"></span><span class="spot-badge-text">Filling Fast</span></span>
     </div>
-    <div class="spot-card open" data-location-id="3">
+    <div class="spot-card few" data-location-id="3">
       <p class="spot-venue">Guru Parampara</p>
       <p class="spot-loc">Coppell, TX</p>
       <p class="spot-address">📌 773 S MacArthur Blvd #215, Coppell, TX 75019</p>
-      <p class="spot-num">3</p>
+      <p class="spot-num">4</p>
       <p class="spot-label">spots remaining</p>
-      <span class="spot-badge"><span class="spot-badge-dot"></span><span class="spot-badge-text">Nearly Full</span></span>
+      <span class="spot-badge"><span class="spot-badge-dot"></span><span class="spot-badge-text">Filling Fast</span></span>
     </div>
-    <div class="spot-card few" data-location-id="17">
+    <div class="spot-card open" data-location-id="17">
       <p class="spot-venue">KJ Dance</p>
       <p class="spot-loc">Plano, TX</p>
       <p class="spot-address">📌 4017 Preston Rd #546, Plano, TX 75093</p>
-      <p class="spot-num">New</p>
-      <p class="spot-label">opens Sunday, Feb 7</p>
+      <p class="spot-num">10</p>
+      <p class="spot-label">spots remaining</p>
       <span class="spot-badge"><span class="spot-badge-dot"></span><span class="spot-badge-text">Now Booking</span></span>
     </div>
   </div>
@@ -2252,11 +2252,13 @@ footer {
     // cap minus its active members (set the cap under Studios & classes in
     // the portal). The numbers above are a fallback if this can't load.
     (function () {
-      var LEVELS = [
-        { max: 0, cls: "sold", text: "Full" },
-        { max: 3, cls: "open", text: "Nearly Full" },
-        { max: Infinity, cls: "few", text: "Filling Fast" }
-      ];
+      // Full when no spots are left; "Filling Fast" once 60% or more of
+      // the cap is booked; otherwise "Now Booking".
+      function levelFor(studio) {
+        if (studio.spotsRemaining <= 0) return { cls: "sold", text: "Full" };
+        var booked = studio.cap > 0 ? studio.activeMembers / studio.cap : 0;
+        return booked >= 0.6 ? { cls: "few", text: "Filling Fast" } : { cls: "open", text: "Now Booking" };
+      }
       fetch("https://my-portal.myholisticrhythm.com/api/public/studio-spots", { cache: "no-store" })
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (data) {
@@ -2264,8 +2266,8 @@ footer {
           data.studios.forEach(function (studio) {
             var card = document.querySelector('.spot-card[data-location-id="' + studio.locationId + '"]');
             if (!card) return;
-            var n = studio.spotsRemaining;
-            var level = LEVELS.filter(function (l) { return n <= l.max; })[0];
+            var n = Math.max(studio.spotsRemaining, 0);
+            var level = levelFor(studio);
             card.classList.remove("sold", "open", "few");
             card.classList.add(level.cls);
             card.querySelector(".spot-num").textContent = n;
