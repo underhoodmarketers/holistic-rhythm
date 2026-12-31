@@ -676,7 +676,7 @@ section { padding: 6rem 3rem; }
 .spots-header { text-align: center; margin-bottom: 3rem; }
 .spots-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 1.5rem;
   max-width: 1000px;
   margin: 0 auto;
@@ -1694,7 +1694,7 @@ footer {
   <div class="dot" style="width:6px;height:6px;background:var(--magenta);opacity:0.45;top:15%;right:30%;animation-duration:5.5s;animation-delay:3s;"></div>
   <div class="dot" style="width:4px;height:4px;background:var(--saffron);opacity:0.6;top:80%;left:30%;animation-duration:9s;animation-delay:1.5s;"></div>
 
-  <p class="hero-eyebrow">Bollywood Dance Fitness · Frisco · McKinney · Coppell, TX</p>
+  <p class="hero-eyebrow">Bollywood Dance Fitness · Frisco · McKinney · Coppell · Plano, TX</p>
 
   <!-- Partner pills -->
   <div class="hero-partners">
@@ -1739,6 +1739,7 @@ footer {
     <span class="marquee-item">Frisco TX</span>
     <span class="marquee-item">McKinney TX</span>
     <span class="marquee-item">Coppell TX</span>
+    <span class="marquee-item">Plano TX</span>
     <span class="marquee-item">Bollywood Zumba</span>
     <span class="marquee-item">Dance Fitness</span>
     <span class="marquee-item">All Levels Welcome</span>
@@ -1748,6 +1749,7 @@ footer {
     <span class="marquee-item">Frisco TX</span>
     <span class="marquee-item">McKinney TX</span>
     <span class="marquee-item">Coppell TX</span>
+    <span class="marquee-item">Plano TX</span>
     <span class="marquee-item">MasterClass</span>
   </div>
 </div>
@@ -2061,7 +2063,7 @@ footer {
   <div class="schedule-header">
     <span class="section-tag">Weekly Schedule</span>
     <h2 class="section-title">Find your <span class="gradient-text">class</span></h2>
-    <p class="schedule-sub">Three cities. One vibe. Pick your location and show up. 💃</p>
+    <p class="schedule-sub">Four cities. One vibe. Pick your location and show up. 💃</p>
   </div>
 
   <!-- City Tabs -->
@@ -2074,6 +2076,9 @@ footer {
     </button>
     <button class="city-tab" data-city="mckinney">
       <span class="city-tab-emoji">📍</span> McKinney / Allen
+    </button>
+    <button class="city-tab" data-city="plano">
+      <span class="city-tab-emoji">📍</span> Plano <span style="font-size:0.7em;font-weight:600;opacity:0.8;">NEW</span>
     </button>
   </div>
 
@@ -2164,6 +2169,28 @@ footer {
     </div>
   </div>
 
+  <!-- PLANO -->
+  <div class="city-panel" id="city-plano" style="display:none">
+    <div class="venue-card">
+      <div class="venue-header">
+        <div>
+          <p class="venue-name">KJ Dance</p>
+          <p class="venue-address">📌 4017 Preston Rd #546, Plano, TX 75093</p>
+        </div>
+        <a href="#membership" class="venue-book-btn">Book Now →</a>
+      </div>
+      <div class="schedule-slots">
+        <div class="slot highlight">
+          <span class="slot-day">Sunday</span>
+          <span class="slot-divider"></span>
+          <span class="slot-time">9:30 AM – 10:30 AM</span>
+          <span class="slot-pill weekend">Weekend Groove</span>
+        </div>
+      </div>
+      <p class="venue-address" style="margin-top:1rem;">✨ New location — classes start Sunday, Feb 7, 2027</p>
+    </div>
+  </div>
+
   <script>
     document.querySelectorAll('.city-tab').forEach(tab => {
       tab.addEventListener('click', () => {
@@ -2208,6 +2235,14 @@ footer {
       <p class="spot-label">spots remaining</p>
       <span class="spot-badge"><span class="spot-badge-dot"></span><span class="spot-badge-text">Nearly Full</span></span>
     </div>
+    <div class="spot-card few" data-location-id="17">
+      <p class="spot-venue">KJ Dance</p>
+      <p class="spot-loc">Plano, TX</p>
+      <p class="spot-address">📌 4017 Preston Rd #546, Plano, TX 75093</p>
+      <p class="spot-num">New</p>
+      <p class="spot-label">opens Sunday, Feb 7</p>
+      <span class="spot-badge"><span class="spot-badge-dot"></span><span class="spot-badge-text">Now Booking</span></span>
+    </div>
   </div>
   <div style="text-align:center;margin-top:3rem;">
     <a href="#membership" class="btn-main">Book My Spot</a>
@@ -2250,7 +2285,7 @@ footer {
   <div class="membership-header">
     <span class="section-tag">Choose Your Weekly Flow</span>
     <h2 class="section-title">Pick your <span class="gradient-text">plan</span></h2>
-    <p style="color:rgba(255,250,245,0.45);font-size:0.9rem;font-weight:300;margin-top:0.5rem;">All plans include access to any location — Frisco, McKinney & Coppell.</p>
+    <p style="color:rgba(255,250,245,0.45);font-size:0.9rem;font-weight:300;margin-top:0.5rem;">All plans include access to any location — Frisco, McKinney, Coppell & Plano.</p>
   </div>
 
   <!-- Drop-in card -->
@@ -2568,7 +2603,7 @@ footer {
         </a>
         <span class="contact-detail-item">
           <span class="contact-detail-icon">◈</span>
-          Frisco · McKinney · Coppell, TX
+          Frisco · McKinney · Coppell · Plano, TX
         </span>
       </div>
     </div>
@@ -2632,7 +2667,7 @@ footer {
   <div class="footer-top">
     <div>
       <p class="footer-logo">Holistic Rhythm</p>
-      <p class="footer-tagline">Energizing lives through Bollywood dance fitness, joyful movement, and holistic wellness across Frisco, McKinney, and Coppell, TX.</p>
+      <p class="footer-tagline">Energizing lives through Bollywood dance fitness, joyful movement, and holistic wellness across Frisco, McKinney, Coppell, and Plano, TX.</p>
       <div class="footer-socials">
         <a href="https://www.instagram.com/myholisticrhythm/" class="footer-social" target="_blank">Instagram</a>
         <a href="https://www.facebook.com/myholisticrhythm" class="footer-social" target="_blank">Facebook</a>
