@@ -33,13 +33,6 @@ h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weig
 .grad { background: linear-gradient(90deg, var(--magenta), var(--saffron)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .summary { margin-top: 1rem; color: rgba(255,250,245,0.6); font-size: 0.95rem; }
 .summary strong { color: var(--gold); }
-.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; padding: 0 1.5rem 2rem; }
-.chip {
-  font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: rgba(255,250,245,0.75);
-  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 50px; padding: 0.55rem 1.2rem;
-}
-.chip[aria-pressed="true"] { color: var(--white); border-color: transparent; background: linear-gradient(135deg, var(--magenta), var(--saffron)); }
-.chip .n { opacity: 0.6; font-weight: 400; margin-left: 0.3rem; }
 .grid { max-width: 1200px; margin: 0 auto; padding: 0 3rem 4rem; columns: 3 320px; column-gap: 1.5rem; }
 .card {
   break-inside: avoid; margin-bottom: 1.5rem; position: relative; border-radius: 20px; padding: 2.1rem 1.9rem 1.5rem;
@@ -55,7 +48,6 @@ h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weig
 .avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 0.72rem; font-weight: 700; background: linear-gradient(135deg, var(--magenta), var(--saffron)); flex-shrink: 0; }
 .name { font-size: 0.88rem; font-weight: 600; }
 .src { display: flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; color: rgba(255,250,245,0.5); margin-top: 2px; }
-.empty { text-align: center; color: rgba(255,250,245,0.5); padding: 2rem 1.5rem 4rem; }
 .cta { text-align: center; padding: 0 1.5rem 5rem; }
 .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.9rem 2rem; border-radius: 50px; background: linear-gradient(135deg, var(--magenta), var(--saffron)); box-shadow: 0 6px 24px rgba(212,0,106,0.35); }
 @media (max-width: 700px) {
@@ -71,15 +63,13 @@ h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weig
   <a href="index.html" class="back">← Back to home</a>
 </nav>
 
-<header>
+<header style="padding-bottom:2.5rem">
   <span class="tag">Reviews</span>
   <h1>What our <span class="grad">community says</span></h1>
   <p class="summary" id="summary"></p>
 </header>
 
-<div class="filters" id="filters" role="group" aria-label="Filter by studio"></div>
 <div class="grid" id="grid"></div>
-<p class="empty" id="empty" hidden>No reviews for this studio yet.</p>
 
 <div class="cta">
   <a class="btn" href="https://my-portal.myholisticrhythm.com/signup?next=%2Fportal%2Fpackages" target="_blank">Book your first class</a>
@@ -90,60 +80,351 @@ h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weig
  * Reviews from Google (and elsewhere), copied word for word.
  * To add one: copy a block below and fill it in.
  *   source:   "google" | "facebook" | "yelp" | "other"
- *   location: "Frisco" | "McKinney" | "Coppell" | "Plano" | null (unknown)
  * Member reviews written in the studio portal are added automatically.
  */
 var REVIEWS = [
-  {
-    "name": "Raj Reddy",
-    "rating": 5,
-    "text": "This dance studio is an absolute gem! The Bollywood song selection is vibrant and full of energy, making every class feel like a celebration. Prerana is incredibly talented, patient, and encouraging — she breaks down each move so it's easy to follow while keeping the fun alive.",
-    "source": "google",
-    "location": null
-  },
-  {
-    "name": "Shveta Misra",
-    "rating": 5,
-    "text": "I've been loving this Bollywood Cardio dance class! The vibe is super fun and upbeat, and the moves are a great mix of all types of songs. The instructor keeps the energy high the whole time. It's such a fun way to stay active — I look forward to it every week. Love it ❤️",
-    "source": "google",
-    "location": null
-  },
-  {
-    "name": "Anju Abraham",
-    "rating": 5,
-    "text": "Can't say enough great things about this class! From the moment you enter, the energy in the room is contagious. The instructors are amazing. It feels more like a dance party than a workout.",
-    "source": "google",
-    "location": null
-  },
-  {
-    "name": "Aanchal Jain",
-    "rating": 5,
-    "text": "AN HOUR OF AN AWESOME WORKOUT — this is my happy place! I absolutely look forward to every Saturday noon because I dance on Bollywood songs and burn at least 400 calories! And no, you do not need dance experience. It's truly an hour of fun, sweat, and a ton of dancing!",
-    "source": "google",
-    "location": null
-  },
-  {
-    "name": "Deepika Srivastava",
-    "rating": 5,
-    "text": "I attended for the first time and it was such a wonderful experience! They had a special Mother's Day celebration where moms and kids were invited. I went with my daughter — it felt really special 😊 Full of energy, high intensity, and set to super fun Bollywood songs. Not just a dance class, but a joyful bonding experience!",
-    "source": "google",
-    "location": null
-  },
-  {
-    "name": "Sandala Siddiqui",
-    "rating": 5,
-    "text": "Holistic Rhythm Coppell is the absolute highlight of my weekend! The instructor is amazing — her energy is infectious, her song selection is seriously the best, and her choreography is phenomenal. Every class is packed with high-energy moves and an incredibly fun vibe. If you want a workout that feels more like a party, this is it!",
-    "source": "google",
-    "location": "Coppell"
-  }
+ {
+  "name": "Shveta Garg",
+  "rating": 5,
+  "text": "I’ve always loved dancing, and Holistic Rhythm has brought that joy back into my everyday life in such a beautiful way. It keeps me moving, active, and most importantly, gives me the chance to do something that truly makes my heart happy. ❤️\n\nThe instructor is simply wonderful, and the energy in the room is absolutely infectious. Every class is filled with so much enthusiasm, laughter, and positive vibes that you can’t help but let go and dance your heart out!\n\nI feel genuinely grateful to have found a space where I can enjoy my love for dancing, take care of myself, and leave all the everyday stresses behind, even if just for an hour. Thank you for creating such a beautiful atmosphere and for sharing your passion with all of us. It’s so much more than a fitness class — it’s happiness, healing, and pure joy wrapped into one! ❤️💃",
+  "source": "google"
+ },
+ {
+  "name": "Gayatri Kada",
+  "rating": 5,
+  "text": "Such fun and energetic classes 💃 If you love dancing while burning calories, this is definitely the place to be. A special shout-out to Dia — she is an absolutely amazing instructor who makes every class so much fun and keeps the energy buzzing! Highly recommend ❤️",
+  "source": "google"
+ },
+ {
+  "name": "Aanchal Jain",
+  "rating": 5,
+  "text": "AN HOUR OF AN AWESOME WORKOUT- this is my happy place! I absolutely look forward to every Saturday noon cuz I dance on Bollywood songs and burn at least 400 calories in that 1 hour! And no you do not need dance experience for this! It’s truly an hour of fun, sweat and a ton of dancing!",
+  "source": "google"
+ },
+ {
+  "name": "Samira Amlani",
+  "rating": 5,
+  "text": "⭐⭐⭐⭐⭐\n\nAbsolutely LOVE Holistic Rhythm! ❤️💃 The Bollywood Dance Workout is such an amazing way to exercise without it ever feeling like a workout. The energy is incredible, the music is uplifting, and I always have such a great time while learning new dance moves.\n\nDancing brings me so much joy, and Bollywood dancing is the ultimate for me! 💃🔥 You get to dance, have fun, feel amazing, and burn calories all at the same time. What better way to stay active?\n\nI always leave feeling happy, energized, and refreshed. Great job, Holistic Rhythm! Keep spreading the energy, happiness, and joy! ❤️💃",
+  "source": "google"
+ },
+ {
+  "name": "Sridevi Lalith",
+  "rating": 5,
+  "text": "I love being here so much! I feel so energized, everyone is really friendly, and I’ve made so many friends. It’s helped me get active, I’ve gained so much confidence, and I really love dancing too. I always recommend Holistic Rhythm to everyone!✨😊🙌",
+  "source": "google"
+ },
+ {
+  "name": "Keerthi Br",
+  "rating": 5,
+  "text": "Love going to this class where everyone is dancing there hearts out. It's a chill vibe and everyone is friendly. This class gets your heart pumping and you will feel great both in your body and mind by the end of it.",
+  "source": "google"
+ },
+ {
+  "name": "Anurupa Mazumder",
+  "rating": 5,
+  "text": "Recently joined, just loved the class and its energy. Team is enthusiastic and welcoming. Also comes with reasonable price . I highly recommend to join Holistic Rhythm Zumba classes for a relaxing get away from regular mundane routine and enjoy fitness with fun!!\nNo dance training required to join these classes…. here all Pappu’s can dance and have fun on your favourite Bollywood songs 🫶🤩\nHolistic Rhythm Rocks!! 🤘",
+  "source": "google"
+ },
+ {
+  "name": "Sunila Gaikwad",
+  "rating": 5,
+  "text": "Great class with amazing energy. The instructors(Coppell location) are amazing and make it easy to follow and get an impactful workout. Highly recommend Holistic Rhythm, another benefit is that they have several locations making it easy to choose something closer to you.",
+  "source": "google"
+ },
+ {
+  "name": "Gowri Pujitha",
+  "rating": 5,
+  "text": "The dance class is so much fun plus a nice workout. Highly recommend to anyone looking for a fun and well spent 1 hour during the weekend.",
+  "source": "google"
+ },
+ {
+  "name": "Twisha Rege",
+  "rating": 5,
+  "text": "I was looking for a fun, energetic Bollywood dance class, and now I have found it! The instructors are excellent! The dance routines were so upbeat and fun that I didn’t even realize how the hour flew by. Will surely be coming back for more classes :)",
+  "source": "google"
+ },
+ {
+  "name": "Supriya Arate",
+  "rating": 5,
+  "text": "High energy Bollywood workout session for an hour. Burn down of calories and fun all at same time.",
+  "source": "google"
+ },
+ {
+  "name": "Sweta Das",
+  "rating": 5,
+  "text": "If you are looking for high-energy, non-stop Bollywood cardio/workout, this is the place. A non-stop one-hour class was just what I was looking for, and I found one. I love how the instructor, choreographs the dances; super energetic Bollywood beats make me happy. Highly recommend 👌 🤩💃💃",
+  "source": "google"
+ },
+ {
+  "name": "Tarjani Vaidya",
+  "rating": 5,
+  "text": "This 60-minute high-energy billy-dance workout included warm-ups, stretches, a cool-down, and a dance routine to great music. Instructor is lively, enthusiastic, and friendly, enhancing the experience. Highly recommended and loved the class.",
+  "source": "google"
+ },
+ {
+  "name": "Brittany Hank Parikh",
+  "rating": 5,
+  "text": "We joined class for the Father’s Day special. The room was electric!! We had so much fun, got an incredible work out and made a few friends along the way. If you’re looking for high energy dance class you have to try and you can will leave with a smile 😃",
+  "source": "google"
+ },
+ {
+  "name": "Safina Khanem",
+  "rating": 5,
+  "text": "If you’re looking for a fun way to stay active, I highly recommend Holistic Rhythm - Coppell! The Bollywood-style fitness classes are such a refreshing change from regular workouts: think Zumba vibes but with all your favorite Bollywood songs.\n\nThe routines are easy to follow, even if you’re new, and the energy in the room is amazing. The instructors are super encouraging and create such a welcoming, positive environment. It really feels like a community, not just a class.\n\nBest part? You’re having so much fun dancing that you don’t even realize how great of a calorie-burning workout you’re getting. Definitely worth checking out!",
+  "source": "google"
+ },
+ {
+  "name": "Archana Duggi",
+  "rating": 5,
+  "text": "Such a fun and energetic class! It’s an amazing workout with great cardio and lots of energy. The atmosphere is very friendly, and every session is fun-filled. Highly recommend!",
+  "source": "google"
+ },
+ {
+  "name": "Dhwani Joshi",
+  "rating": 5,
+  "text": "Great workout, Amazing energy and Awesome song selection! Full-on high energy throughout the class!. Loved the newest in town bolly Zumba class :-)",
+  "source": "google"
+ },
+ {
+  "name": "Manjima Mitra",
+  "rating": 5,
+  "text": "I absolutely love this Bollywood dance workout class! It’s the perfect combination of high-energy cardio, fun choreography, and vibrant music. The instructors bring incredible enthusiasm, highly recommend it",
+  "source": "google"
+ },
+ {
+  "name": "Deepika Srivastava",
+  "rating": 5,
+  "text": "I recently attended a class at Holistic Rhythm. for the first time, and it was such a wonderful experience! They had a special Mother’s Day celebration where moms and kids were invited, which made it even more memorable. I went with my daughter, and we even got a chance to be in the center—it felt really special 😊\n\nThe dance session itself was amazing—full of energy, high intensity, and set to super fun Bollywood songs. The vibe was so positive and uplifting, and the instructor created such an engaging atmosphere that everyone could enjoy, regardless of experience.\n\nIt was not just a dance class, but a joyful bonding experience for me and my daughter. Highly recommend to anyone looking for a fun, energetic, and friendly dance class!",
+  "source": "google"
+ },
+ {
+  "name": "Sandala Siddiqui",
+  "rating": 5,
+  "text": "I’ve been going to Holistic Rhythm Coppell to get my Bollywood fitness fix, and it is the absolute highlight of my weekend! The instructor is amazing - her energy is infectious, her song selection is seriously the best, and her choreography is phenomenal. Every single class is packed with high-energy moves, great music, and an incredibly fun vibe that keeps me coming back week after week. If you want a workout that feels more like a party, this is it. Highly recommend!",
+  "source": "google"
+ },
+ {
+  "name": "Tanvi Mehta",
+  "rating": 5,
+  "text": "High-energy Bollywood beats, nonstop cardio, killer choreography, and zero downtime. Sweat, sass, and serious good vibes!\nObsessed with this class — it’s not just a workout, it’s a celebration 🔥💃",
+  "source": "google"
+ },
+ {
+  "name": "Divija Surepally",
+  "rating": 5,
+  "text": "Really loved the bolly dance class. Instructor was so energetic and friendly. Really enjoyed my time here. Will come again! ❤️",
+  "source": "google"
+ },
+ {
+  "name": "Sudhi Agarwal",
+  "rating": 5,
+  "text": "Took the high intensity Zumba class last week and absolutely loved it. The energy, songs, vibes were smashing. Be ready to sweat it out and burn good calories!!",
+  "source": "google"
+ },
+ {
+  "name": "Jules S",
+  "rating": 5,
+  "text": "It’s such a high-energy mix of retro Bollywood beats and electrifying EDM vibes that instantly lifts your mood. The choreography is fun, powerful, and inspired by classic Bollywood glamour with modern fitness moves, making every class both exciting and a great workout. You leave feeling energized, happy, and wanting to come back for more!",
+  "source": "google"
+ },
+ {
+  "name": "Sowmitha Kalyan",
+  "rating": 5,
+  "text": "The class was fast paced and energetic. Instructor had a good song selection including some latest hits that was very enjoyable. Loved the vybe of the group and will definitely come again.",
+  "source": "google"
+ },
+ {
+  "name": "Kunal Saxena",
+  "rating": 5,
+  "text": "I had a Great experience and a bomb workout with the mix of high tempo and fun bolly-music ! Glad we now have bolly / punjabi beats workout in irving/coppell",
+  "source": "google"
+ },
+ {
+  "name": "Prerna Gadhiya",
+  "rating": 5,
+  "text": "Great energy, amazing instructors and lively vibe. I absolutely look forward to my weekly cardio session with them and it never fails to uplift my mood, burn a good amount of calories!",
+  "source": "google"
+ },
+ {
+  "name": "Reena Shivhare",
+  "rating": 5,
+  "text": "This class offers a great workout with amazing energy. The song selection is excellent. I enjoyed every minute of this new Bolly Zumba session. It stays high-energy from start to finish.",
+  "source": "google"
+ },
+ {
+  "name": "Vaishali Chavan",
+  "rating": 5,
+  "text": "I recently joined the Holistic Rhythm class and the experience was truly electric. The energy in the room is contagious, fueled by a spot-on playlist that keeps you moving from start to finish. I was especially impressed by the instructors; their movements are a perfect blend of grace and razor-sharp precision.\nEven as a newcomer, I found the steps incredibly easy to follow, making it a welcoming environment for all levels. If you're looking for a high-intensity workout that feels like a celebration, don't wait—book a spot!",
+  "source": "google"
+ },
+ {
+  "name": "Sapna P",
+  "rating": 5,
+  "text": "This Bollywood cardio class is pure magic! From the moment the music starts, the energy in the room is electric. The choreography perfectly blend authentic Bollywood flair with high-intensity cardio.\nTheir playlist is a fantastic mix of modern Bollywood hits and Punjabi swag, that keeps the class vibes high and will drench you in sweat\n\nIf you’re looking for a fun way to burn calories, boost your confidence, and leave class in the best mood ever, this is it!!!",
+  "source": "google"
+ },
+ {
+  "name": "Pratik Parikh",
+  "rating": 5,
+  "text": "I had an awesome time in class and it was a good mix of fun and workout!",
+  "source": "google"
+ },
+ {
+  "name": "Manjiri Lele",
+  "rating": 5,
+  "text": "Great energy! Amazing style ..my kid came for the first time and wants to come back now! Mother’s Day celebration was a blast!",
+  "source": "google"
+ },
+ {
+  "name": "Sonali Singh",
+  "rating": 5,
+  "text": "Fun dance class with lot of energy! Love the instructor!",
+  "source": "google"
+ },
+ {
+  "name": "KAI",
+  "rating": 5,
+  "text": "Love the classes!! The whole group is so energetic. Your mood uplifts in minutes into it!",
+  "source": "google"
+ },
+ {
+  "name": "SAVIS",
+  "rating": 5,
+  "text": "Highly recommend!  So much fun and great workout sessions.",
+  "source": "google"
+ },
+ {
+  "name": "Pallavi Annem",
+  "rating": 5,
+  "text": "Full on energetic Bollywood dance workout classes.",
+  "source": "google"
+ },
+ {
+  "name": "Amrita Parkar",
+  "rating": 5,
+  "text": "Amazing song selection and class energy, always looking forward to Saturdays",
+  "source": "google"
+ },
+ {
+  "name": "Anju Abraham",
+  "rating": 5,
+  "text": "I can’t say enough great things about this exercise class! From the moment you enter, the energy in the room is contagious. The instructors are amazing. It feels more like a dance party than a workout.",
+  "source": "google"
+ },
+ {
+  "name": "Jyothi Kolli",
+  "rating": 5,
+  "text": "I absolutely love this Zumba class at Holistic Rythm! The energy is incredible, and every session feels like a party. Prerna is amazing—super motivating, full of positive vibes, and always makes sure everyone feels welcome, no matter their fitness level. Vivek and Monica are super motivating and make our classes fun as well.\n\nThe music is upbeat and fun, and the routines are easy to follow but still give you a fantastic workout. I’ve noticed a big improvement in my stamina and mood since I started coming here. The classes are honestly the highlight of my week!\n\nIf you’re looking for a fun, energetic way to get fit and relieve stress, I highly recommend these Zumba classes. You’ll leave smiling, sweating, and wanting to come back for more!",
+  "source": "google"
+ },
+ {
+  "name": "Swati",
+  "rating": 5,
+  "text": "I had an absolute blast Holistic Rhythm ! 💃 The energy in the room was infectious—our trainer was simply amazing, full of enthusiasm, and kept us moving with the perfect mix of songs. My fellow Zumba mates were just as fantastic, making the whole experience so much fun. Great workout, great music, and great vibes all around! Can’t wait to get back soon!",
+  "source": "google"
+ },
+ {
+  "name": "Shveta Misra",
+  "rating": 5,
+  "text": "I’ve been loving this Bollywood Cardio dance class! The vibe is super fun and upbeat, and the moves are a great mix of all types of songs. The instructor makes it easy to follow and keeps the energy high the whole time. It’s such a fun way to stay active, and honestly, I look forward to it every week.Love it ❤️.",
+  "source": "google"
+ },
+ {
+  "name": "Raj Reddy",
+  "rating": 5,
+  "text": "This dance studio is an absolute gem! The Bollywood song selection is vibrant and full of energy, making every class feel like a celebration. Prerana is incredibly talented, patient, and encouraging — she breaks down each move so it’s easy to follow while keeping the fun alive. Whether you’re a beginner or experienced dancer, you’ll leave every class smiling and inspired!",
+  "source": "google"
+ },
+ {
+  "name": "Leena Tiwari",
+  "rating": 5,
+  "text": "The instructors were super friendly, knowledgeable, and made the class fun and easy to follow,  The atmosphere was welcoming, and you could tell everyone was there to enjoy themselves and improve.\nWhether you’re looking to learn a new style, get in shape, or just have fun, I’d highly recommend a Holistic Rhythm class. Can’t wait to come back next week!",
+  "source": "google"
+ },
+ {
+  "name": "Arti Sarda",
+  "rating": 5,
+  "text": "I’ve been attending Holistic Rhythm’s  Bollywood Zumba class with Prerna for nearly a year now and it’s easily one of the highlights of my week! The energy is incredible, and the intensity is just right — enough to get your heart pumping and burn some calories, but still super fun and enjoyable.\nPrerna’s choreography is fantastic — it blends Bollywood flair with fitness in a way that keeps you smiling through the sweat. What I love most is the welcoming vibe of the group. Even if you’re not a dancer, you never feel self-conscious. Everyone’s just there to have a good time and move!\nThere are also fun themed events like Valentine’s specials and Garba nights that add a festive touch and make the experience even more memorable.\nI’d absolutely recommend this class to anyone looking for a fun, inclusive, and effective workout. Whether you're a Bollywood fan or just want to try something new, this class is a gem!",
+  "source": "google"
+ },
+ {
+  "name": "Rupal Jain",
+  "rating": 5,
+  "text": "If you want to have full-on fun and exercise and burn calories...this is the place for you!! Prerna is such a fun instructor...I absolutely love her classes!",
+  "source": "google"
+ },
+ {
+  "name": "Manika Dange",
+  "rating": 5,
+  "text": "Fun workout class, instructor is super energetic. Feels fresh after every class. 🥰",
+  "source": "google"
+ },
+ {
+  "name": "Jigna Patel",
+  "rating": 5,
+  "text": "This class is full of energy and help us reduce weight imin dance form.",
+  "source": "google"
+ },
+ {
+  "name": "Vineela Chitluri",
+  "rating": 5,
+  "text": "So fun , enjoyable and energetic class.\nHighly energetic instructors too.",
+  "source": "google"
+ },
+ {
+  "name": "Divya & Prasanna R",
+  "rating": 5,
+  "text": "Great class . Very energetic and fun. It is definitely stress releasing.",
+  "source": "google"
+ },
+ {
+  "name": "Sarika M",
+  "rating": 5,
+  "text": "Very fun and also good and energetic workout.",
+  "source": "google"
+ },
+ {
+  "name": "Nidhisha Varshney",
+  "rating": 5,
+  "text": "The Best Zumba classes .",
+  "source": "google"
+ },
+ {
+  "name": "Ramya Chekuri",
+  "rating": 5,
+  "text": "Great classes and great instructor",
+  "source": "google"
+ },
+ {
+  "name": "Reema Mehta",
+  "rating": 5,
+  "text": "Energetic and friendly",
+  "source": "google"
+ },
+ {
+  "name": "Souj Nall",
+  "rating": 5,
+  "text": "I have been part of Holistic Rhythm classes for a long time now. Love and enjoy their Bolly -X classes at both Frisco and McKinney locations where I attend. The membership website is simple and very user friendly. They are very flexible with the make-up classes. Prerna and Prachi are passionate dance instructors.i attend prachi dance classes in Mckinney regularly and does make-ups with Prerna in frisco.  I never danced before but with these lovely instructors and the beautiful ladies around me  i love moving to the music to get my exercise steps. Thank you guys.",
+  "source": "google"
+ },
+ {
+  "name": "Beena Lalani",
+  "rating": 5,
+  "text": "A must try dance class...you'll be hooked on! Energetic music, easy to follow steps and great friendships!",
+  "source": "google"
+ },
+ {
+  "name": "Amina",
+  "rating": 5,
+  "text": "Easy to follow, fun workout- good for all levels!",
+  "source": "google"
+ }
 ];
 
 (function () {
-  var STUDIOS = ["Frisco", "McKinney", "Coppell", "Plano"];
   var SOURCES = { google: "Google review", facebook: "Facebook review", yelp: "Yelp review", member: "Member review", other: "Review" };
   var G = "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z\" fill=\"#4285F4\"/><path d=\"M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z\" fill=\"#34A853\"/><path d=\"M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z\" fill=\"#FBBC05\"/><path d=\"M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z\" fill=\"#EA4335\"/></svg>";
   var all = REVIEWS.slice();
-  var current = "All";
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -165,37 +446,21 @@ var REVIEWS = [
     box.appendChild(el("p", "name", String(r.name || "")));
     var src = el("p", "src");
     if (r.source === "google") src.insertAdjacentHTML("afterbegin", G);
-    src.appendChild(document.createTextNode((SOURCES[r.source] || "Review") + (r.location ? " · " + r.location : "")));
+    src.appendChild(document.createTextNode((SOURCES[r.source] || "Review")));
     box.appendChild(src);
     who.appendChild(box);
     c.appendChild(who);
     return c;
   }
   function render() {
-    var list = current === "All" ? all : all.filter(function (r) { return r.location === current; });
     var grid = document.getElementById("grid");
     grid.textContent = "";
-    list.forEach(function (r) { grid.appendChild(card(r)); });
-    document.getElementById("empty").hidden = list.length > 0;
+    all.forEach(function (r) { grid.appendChild(card(r)); });
     var avg = all.reduce(function (a, r) { return a + (Number(r.rating) || 5); }, 0) / (all.length || 1);
     var s = document.getElementById("summary");
     s.textContent = "";
-    var b = el("strong", null, avg.toFixed(1) + " ★");
-    s.appendChild(b);
-    s.appendChild(document.createTextNode(" average from " + all.length + " review" + (all.length === 1 ? "" : "s") + " across our studios"));
-    var f = document.getElementById("filters");
-    f.textContent = "";
-    ["All"].concat(STUDIOS).forEach(function (name) {
-      var count = name === "All" ? all.length : all.filter(function (r) { return r.location === name; }).length;
-      if (name !== "All" && count === 0) return; // only studios with reviews get a button
-      var btn = el("button", "chip", name);
-      btn.type = "button";
-      btn.setAttribute("aria-pressed", String(name === current));
-      btn.appendChild(el("span", "n", String(count)));
-      btn.onclick = function () { current = name; render(); };
-      f.appendChild(btn);
-    });
-    f.hidden = f.children.length < 2;
+    s.appendChild(el("strong", null, avg.toFixed(1) + " ★"));
+    s.appendChild(document.createTextNode(" average from " + all.length + " reviews across our studios"));
   }
 
   render();
@@ -205,7 +470,7 @@ var REVIEWS = [
       .then(function (d) {
         var extra = d && Array.isArray(d.reviews) ? d.reviews : [];
         if (!extra.length) return;
-        all = extra.map(function (r) { return { name: r.name, rating: r.rating, text: r.text, source: "member", location: null, date: r.date }; }).concat(all);
+        all = extra.map(function (r) { return { name: r.name, rating: r.rating, text: r.text, source: "member", date: r.date }; }).concat(all);
         render();
       })
       .catch(function () {});
