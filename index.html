@@ -112,6 +112,19 @@ nav {
   }
   .nav-links li { display: none; }
   .nav-links li:last-child { display: block; }
+  /* Phones: logo and Member Portal button side by side on one line. */
+  .nav-links { margin: 0; padding: 0; flex-shrink: 0; }
+  .nav-logo { white-space: nowrap; }
+  .nav-portal {
+    display: inline-block;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+}
+@media (max-width: 480px) {
+  nav { padding: 0.85rem 1.1rem !important; gap: 0.75rem; }
+  .nav-logo { font-size: 1.2rem; }
+  .nav-portal { font-size: 0.7rem !important; padding: 0.5rem 1rem !important; letter-spacing: 0.06em !important; }
 }
 
 .nav-cta {
