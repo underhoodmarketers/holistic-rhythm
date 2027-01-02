@@ -856,6 +856,13 @@ section { padding: 6rem 3rem; }
   margin-top: 1px;
 }
 
+.member-reviews { max-width: 1200px; margin: 3rem auto 0; padding: 0 3rem; }
+.member-reviews[hidden] { display: none; }
+.member-reviews-title { font-family: var(--font-display, inherit); font-size: 1.4rem; color: var(--white); margin-bottom: 1.25rem; text-align: center; }
+.member-reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+.member-review-card { min-width: 0; max-width: none; }
+@media (max-width: 600px) { .member-reviews { padding: 0 1.5rem; } }
+
 .carousel-dots {
   display: flex;
   justify-content: center;
@@ -2055,6 +2062,49 @@ footer {
     // Pause auto on hover
     track.addEventListener('mouseenter', () => { if (!isDragging) clearInterval(autoTimer); });
     track.addEventListener('mouseleave', () => { if (!isDragging) autoTimer = setInterval(next, 3500); });
+  </script>
+  <!-- Member reviews written in the studio portal (hidden until there's one) -->
+  <div class="member-reviews" id="memberReviews" hidden>
+    <h3 class="member-reviews-title">From our members</h3>
+    <div class="member-reviews-grid" id="memberReviewsGrid"></div>
+  </div>
+  <script>
+    (function () {
+      var grid = document.getElementById("memberReviewsGrid");
+      var wrap = document.getElementById("memberReviews");
+      if (!grid || !wrap || !window.fetch) return;
+      function initials(n) {
+        return n.split(/\s+/).map(function (p) { return p.charAt(0); }).join("").slice(0, 2).toUpperCase();
+      }
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text; // text only, never HTML
+        return e;
+      }
+      fetch("https://my-portal.myholisticrhythm.com/api/public/reviews")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var list = data && Array.isArray(data.reviews) ? data.reviews.slice(0, 9) : [];
+          if (!list.length) return;
+          list.forEach(function (r) {
+            var n = Math.max(1, Math.min(5, Number(r.rating) || 0));
+            var card = el("div", "review-card member-review-card");
+            card.appendChild(el("div", "review-stars", "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n)));
+            card.appendChild(el("p", "review-text", "\u201c" + String(r.text || "") + "\u201d"));
+            var author = el("div", "review-author");
+            author.appendChild(el("div", "review-avatar", initials(String(r.name || "?"))));
+            var who = el("div");
+            who.appendChild(el("p", "review-name", String(r.name || "")));
+            who.appendChild(el("p", "review-source", "Member review"));
+            author.appendChild(who);
+            card.appendChild(author);
+            grid.appendChild(card);
+          });
+          wrap.hidden = false;
+        })
+        .catch(function () {});
+    })();
   </script>
 </section>
 
