@@ -908,6 +908,13 @@ section { padding: 6rem 3rem; }
   .reviews-grid .review-card:hover { transform: none; }
   .member-reviews-grid { grid-template-columns: 1fr; }
 }
+.reviews-more { text-align: center; margin-top: 2.25rem; }
+.reviews-more-btn {
+  display: inline-block; text-decoration: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; color: var(--white);
+  padding: 0.8rem 1.8rem; border-radius: 50px; border: 1px solid rgba(212,0,106,0.5); background: rgba(212,0,106,0.12);
+  transition: background 0.2s, transform 0.2s;
+}
+.reviews-more-btn:hover { background: linear-gradient(135deg, var(--magenta), var(--saffron)); border-color: transparent; transform: translateY(-1px); }
 .member-reviews { max-width: 1200px; margin: 3rem auto 0; padding: 0 3rem; }
 .member-reviews[hidden] { display: none; }
 .member-reviews-title { font-family: var(--font-display, inherit); font-size: 1.4rem; color: var(--white); margin-bottom: 1.25rem; text-align: center; }
@@ -1970,6 +1977,7 @@ footer {
         </div>
       </div>
   </div>
+  <div class="reviews-more"><a href="reviews.html" class="reviews-more-btn">See all reviews →</a></div>
   <!-- Member reviews written in the studio portal (hidden until there's one) -->
   <div class="member-reviews" id="memberReviews" hidden>
     <h3 class="member-reviews-title">From our members</h3>
